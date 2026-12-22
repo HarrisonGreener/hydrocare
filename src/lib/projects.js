@@ -5,7 +5,7 @@ const n = {
   'full-swimming-pool-refurbishment-rotherfield-east-sussex': ['Rotherfield', 'Full refurbishment, East Sussex'],
   'new-swimming-pool-construction-east-sussex': ['New pool, East Sussex', 'Construction'],
   'swimming-pool-refurbishment-and-repair-east-sussex': ['Refurbishment and repair', 'East Sussex'],
-  'refurbished-fibreglass-pool': ['Fibreglass pool', 'Refurbishment'], 'the-big-reveal': ['The big reveal', 'Before and after'],
+  'refurbished-fibreglass-pool': ['Fibreglass pool', 'Refurbishment'], 'the-big-reveal': ['The big reveal', 'A home in the country'],
 };
 export const projectName = p => n[p.slug] || [p.h1, ''];
 export const kind = p => (/indoor|harvey/i.test(p.slug) ? 'Indoor' : /refurb|reveal/i.test(p.slug) ? 'Renovation' : /new-/.test(p.slug) ? 'New pool' : 'Covers and plant');

@@ -4,10 +4,10 @@ import { trail } from '../lib/trail.js'; import Base from '../layouts/Base.astro
 import { choices, extras, range, start } from '../scripts/planner-shapes.js';
 const sizes = [['length', 'Length'], ['width', 'Width'], ['depth', 'Deep end']];
 ---
-<Base title="Plan Your Pool in 3D | Hydrocare, Sussex" desc="Try pool shapes, sizes, finishes and paving in 3D, then send your design to Hydrocare when you book a visit. Free, with no sign-up." img="/img/planner.webp" schema={[trail(Astro.site, ['Pools', '/swimming-pools/'], ['Plan your pool', '/plan-your-pool/'])]}>
+<Base title="Build Your Pool in 3D | Hydrocare, Sussex" desc="Try pool shapes, sizes, finishes and paving in 3D, then send your design to Hydrocare when you book a visit. Free, with no sign-up." img="/img/planner.webp" schema={[trail(Astro.site, ['Pools', '/swimming-pools/'], ['Build your pool', '/build-your-pool/'])]}>
 <section class="pp" id="planner">
-  <div class="stage" id="stage"><img class="poster" src="/img/planner.webp" alt="A 3D model of a pool with Roman steps in a garden" fetchpriority="high">
-    <div class="intro" id="intro"><div class="wrap"><h1>Plan <em>your pool</em></h1><p class="lede">Choose a shape, size and finish and see it in 3D. Then bring it with you when you book a visit.</p><div class="btns"><button class="btn" type="button" id="start">Start planning</button></div><p class="note" id="msg" role="status">For visualisation only. Designing your pool needs a visit from our team.</p></div></div>
+  <div class="stage" id="stage"><img class="poster" src="/img/planner.webp" alt="3D garden at dusk with a lit rectangular pool, stone paving and two loungers" fetchpriority="high">
+    <div class="intro" id="intro"><div class="wrap"><h1>Build <em>your pool</em></h1><p class="lede">Choose a shape, size and finish and see it in 3D. Then bring it with you when you book a visit.</p><div class="btns"><button class="btn" type="button" id="start">Start building</button></div><p class="note" id="msg" role="status">For visualisation only. Designing your pool needs a visit from our team.</p></div></div>
     <span class="dim" data-dim="length" hidden></span><span class="dim" data-dim="width" hidden></span>
     <div class="views" hidden><div role="group" aria-label="Time of day"><button type="button" data-night="0" aria-pressed="true">Day</button><button type="button" data-night="1" aria-pressed="false">Evening</button></div><div role="group" aria-label="View"><button type="button" data-view="corner">Corner</button><button type="button" data-view="side">Side</button><button type="button" data-view="above">From above</button></div></div>
     <button class="btn garden" id="garden" type="button" hidden>See it in your garden</button>

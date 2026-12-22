@@ -31,6 +31,7 @@ export default defineConfig({
     '/news/page/5/': '/news/',
     '/shop-archive/': '/our-shop/',
     '/my-account/': '/our-shop/',
+    '/plan-your-pool/': '/build-your-pool/',
     '/news/introducing-the-hydrocare-youtube-channel/': '/',
     '/product-category/furniture/': '/our-shop/?cat=furniture',
     '/product-category/heat-pumps/': '/our-shop/?cat=heat-pumps',

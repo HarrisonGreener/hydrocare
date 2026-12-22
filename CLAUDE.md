@@ -21,6 +21,10 @@ Static Astro site. Preview: https://harrisongreener.github.io/hydrocare/ (branch
 - Planner: no prices, always show "For visualisation only…", load 3D only after Start.
 - Links in the planner carry the design. Add new parts to the end of `parts` in `planner-shapes.js` so old links still open.
 
+## Phones
+- `node ../workshop/phone.mjs 390` (or 360) measures every built page: leftover single words, text off the side, tiny buttons. The skip link and hidden headings it lists are fine. Then look at pictures too: the script misses overlaps and tints.
+- `tie` in `astro.config.mjs` joins the last two short words of a line at build, so it does not show in the dev server.
+
 ## Working cheaply
 - One job per session. Start a new one when the job changes.
 - Search for the lines needed and read only those. Keep command output short.

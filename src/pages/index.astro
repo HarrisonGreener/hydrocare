@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'; import Cta from '../components/Cta.astro'; import Reviews from '../components/Reviews.astro'; import Product from '../components/Product.astro'; import Hero from '../components/DayNight.astro';
-import projects from '../data/projects.json'; import posts from '../data/posts.json'; import { shop, pic, date } from '../lib/content.js'; import { projectName } from '../lib/projects.js'; import partners from '../data/partners.json';
+import projects from '../data/projects.json'; import posts from '../data/posts.json'; import { shop, pic, date } from '../lib/content.js'; import { projectName } from '../lib/projects.js'; import Brands from '../components/Brands.astro';
 const pick = ['full-swimming-pool-refurbishment-rotherfield-east-sussex', 'the-harvey-project', 'swimming-pool-refurbishment-cooden-beach-east-sussex'].map(s => projects.find(p => p.slug === s));
 const items = [
   ['New pools', '/pool-construction/', 'Indoor, outdoor, liner, tiled or fibreglass. Designed in 3D first, then built.', '/img/2024-08-1000049890.webp'],
@@ -22,21 +22,21 @@ const top = ['zodiac-freerider-rf-5400iq-swimming-pool-robot-cleaner', 'heat-pum
   </div>
 </div></section>
 <section class="sec"><div class="wrap two">
-  <div class="rise"><h2>Over 25 years<br><em>of Sussex pools.</em></h2><p class="lede" style="margin-top:28px">Hydrocare is a family-run pool company based at Sheffield Park in East Sussex. The same team designs, builds, repairs and services pools and hot tubs for homes and businesses, so whoever turns up knows how it all fits together.</p><p class="muted">We’re members of SPATA, the Swimming Pool and Allied Trades Association, and our engineers are individual members of ISPE. Construction and installation work is fully guaranteed.</p><div class="btns"><a class="btn ghost" href="/about/">About Hydrocare</a></div></div>
+  <div class="rise"><h2>Over 25 years<br><em>of Sussex pools</em></h2><p class="lede" style="margin-top:28px">Hydrocare is a family-run pool company based at Sheffield Park in East Sussex. The same team designs, builds, repairs and services pools and hot tubs for homes and businesses, so whoever turns up knows how it all fits together.</p><p class="muted">We’re members of SPATA, the Swimming Pool and Allied Trades Association, and our engineers are individual members of ISPE. Construction and installation work is fully guaranteed.</p><div class="btns"><a class="btn ghost" href="/about/">About Hydrocare</a></div></div>
   <img class="rise tall" src="/hero/garden.webp" alt="Outdoor swimming pool beside a garden seating area with fields behind" loading="lazy" width="1200" height="1400">
 </div></section>
 <section class="sec deep"><div class="wrap">
-  <div class="headrow rise"><h2>Recent <em>work.</em></h2><a class="btn ghost" href="/portfolio/">All projects</a></div>
+  <div class="headrow rise"><h2>Recent <em>work</em></h2><a class="btn ghost" href="/portfolio/">All projects</a></div>
   <div class="work">{pick.map((p, i) => <a class="rise" href={`/portfolio/${p.slug}/`}><img src={pic(p.img)} alt="" loading="lazy"><div><h3>{projectName(p)[0]}</h3><span>{projectName(p)[1]}</span></div></a>)}</div>
 </div></section>
 <section class="sec light"><div class="wrap">
-  <div class="headrow rise"><h2>From the <em>shop.</em></h2><a class="btn ghost" href="/our-shop/">Go to the shop</a></div>
+  <div class="headrow rise"><h2>From the <em>shop</em></h2><a class="btn ghost" href="/our-shop/">Go to the shop</a></div>
   <div class="pgrid">{top.map(p => <Product p={p} />)}</div>
 </div></section>
 <Reviews />
-{partners.length > 0 && <section class="sec light" style="padding-block:72px"><div class="wrap"><h3 style="margin-bottom:32px">The brands we work with</h3><div class="part">{partners.map(p => <img src={p.src} alt={p.alt} loading="lazy">)}</div></div></section>}
+<Brands />
 <section class="sec"><div class="wrap">
-  <div class="headrow rise"><h2>Pool <em>advice.</em></h2><a class="btn ghost" href="/news/">All articles</a></div>
+  <div class="headrow rise"><h2>Pool <em>advice</em></h2><a class="btn ghost" href="/news/">All articles</a></div>
   <div class="grid">{posts.slice(0, 3).map(p => <a class="card rise" href={`/news/${p.slug}/`}><div class="ph"><img src={pic(p.img)} alt="" loading="lazy"></div><h3>{p.h1}</h3><p class="muted">{date(p.date)}</p></a>)}</div>
 </div></section>
 <Cta />

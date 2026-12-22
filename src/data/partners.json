@@ -1,1 +1,38 @@
-[{"src":"/img/2021-06-certikin-fluidra-logo.webp","alt":"Certikin Fluidra"},{"src":"/img/2021-06-lighthouse-pools-logo.webp","alt":"Lighthouse Pools"},{"src":"/img/2021-06-plastica-commercial-logo.webp","alt":"Plastica Commercial"},{"src":"/img/2021-06-pool365-logo.webp","alt":"Pool 365"},{"src":"/img/2025-03-paramount-logo.webp","alt":"Paramount"},{"src":"/img/2021-05-spata-logo.webp","alt":"SPATA"}]
+[
+ {
+  "src": "/img/brand-certikin-fluidra.webp",
+  "alt": "Certikin Fluidra",
+  "w": 265,
+  "h": 97
+ },
+ {
+  "src": "/img/brand-lighthouse-pools.webp",
+  "alt": "Lighthouse Pools",
+  "w": 253,
+  "h": 45
+ },
+ {
+  "src": "/img/brand-plastica-commercial.webp",
+  "alt": "Plastica Commercial",
+  "w": 254,
+  "h": 102
+ },
+ {
+  "src": "/img/brand-pool-365.webp",
+  "alt": "Pool 365",
+  "w": 218,
+  "h": 156
+ },
+ {
+  "src": "/img/brand-paramount.webp",
+  "alt": "Paramount",
+  "w": 154,
+  "h": 155
+ },
+ {
+  "src": "/img/brand-spata.webp",
+  "alt": "SPATA",
+  "w": 211,
+  "h": 211
+ }
+]

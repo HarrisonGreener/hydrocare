@@ -141,7 +141,7 @@
     ]
    }
   ],
-  "img": "/hero/plantroom.webp",
+  "img": "/img/2024-10-pool-cleaning.webp",
   "all": "Servicing overview"
  },
  {
@@ -166,7 +166,7 @@
     ]
    }
   ],
-  "img": "/img/hot-tub-garden.webp",
+  "img": "/img/hot-tub-terrace.webp",
   "all": "Hot tubs"
  },
  {
@@ -234,6 +234,10 @@
       "Meet the team",
       "/meet-the-team/"
      ],
+    [
+      "Reviews",
+      "/reviews/"
+    ],
      [
       "Careers",
       "/careers/"

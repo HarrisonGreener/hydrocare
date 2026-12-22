@@ -7,27 +7,25 @@ const pick = ['the-big-reveal', 'the-harvey-project', 'swimming-pool-refurbishme
 const short = ['You get in touch', 'We meet at your home', 'You see it in 3D', 'We build it', 'It’s ready to swim in', 'We look after it'].map(t => steps.find(s => s.title === t));
 const items = [
   ['New pools', '/pool-construction/', 'Indoor, outdoor, liner, tiled or fibreglass. Designed in 3D first, then built.', '/img/2024-08-1000049890.webp'],
-  ['Renovation', '/pool-renovation/', 'New liners, tiles, covers, heating and plant for a pool that has seen better days.', '/img/2024-10-cooden-beach-4.webp'],
+  ['Renovation', '/pool-renovation/', 'New liners, tiles, covers, heating and plant for a pool that has seen better days.', '/hero/night.webp'],
   ['Servicing', '/pool-servicing-and-maintenance/', 'Openings, winter closing, regular visits, repairs and leak detection.', '/img/2024-10-pool-cleaning.webp'],
   ['Hot tubs', '/hot-tub/', 'Installed, repaired and kept clean.', '/img/hot-tub-terrace.webp'],
-  ['Surveys', '/swimming-pool-survey/', 'Buying a house with a pool? Know what you’re taking on.', '/img/2024-06-20231215-133034.webp'],
+  ['Surveys', '/swimming-pool-survey/', 'Buying a house with a pool? Know what you’re taking on.', '/img/2024-02-heaselands-012-copy.webp'],
   ['Shop', '/our-shop/', 'Robot cleaners, heat pumps, chemicals and spares, online and at Sheffield Park.', '/img/2025-06-product-visual-ra-6500iq.webp'],
 ];
 ---
 <Base title="Hydrocare | Swimming Pools & Hot Tubs in Sussex, Surrey and Kent" desc="Swimming pool design, construction, renovation and servicing, plus hot tubs and pool supplies, across Sussex, Surrey and Kent. SPATA members. Call 01444 236578.">
 <!-- The page runs as a pitch: what you need, who we are, what we've built, what customers say, what happens next, advice, brands, book. -->
 <Hero />
-<section class="sec light"><div class="wrap">
-  <h2 class="rise">What do you <em>need?</em></h2>
-  <div class="need">
-    <div class="list">{items.map(([t, h, d, i], n) => <a href={h} data-i={n} class={n ? '' : 'on'}><h3>{t}</h3><p>{d}</p></a>)}</div>
+<section class="light split">
+  <div class="side"><h2 class="rise">What do you <em>need?</em></h2>
+    <div class="list">{items.map(([t, h, d, i], n) => <a href={h} data-i={n} class={n ? '' : 'on'}><h3>{t}</h3><p>{d}</p></a>)}</div></div>
     <div class="shots" aria-hidden="true">{items.map(([, , , i], n) => <img src={pic(i)} alt="" loading="lazy" class={(n ? '' : 'on') + (n === 5 ? ' fit' : '')}>)}</div>
-  </div>
-</div></section>
-<section class="sec"><div class="wrap two">
-  <div class="rise"><h2>Over 25 years<br><em>of Sussex pools</em></h2><p class="lede" style="margin-top:28px">Hydrocare is a family-run pool company based at Sheffield Park in East Sussex. The same team designs, builds, repairs and services pools and hot tubs for homes and businesses, so whoever turns up knows how it all fits together.</p><p class="muted">We’re members of SPATA, the Swimming Pool and Allied Trades Association, and our engineers are individual members of ISPE. Construction and installation work is fully guaranteed.</p><div class="btns"><a class="btn ghost" href="/about/">About Hydrocare</a></div></div>
-  <img class="rise wide" src="/hero/garden.webp" alt="Outdoor swimming pool beside a garden seating area with fields behind" loading="lazy" width="1200" height="1400">
-</div></section>
+</section>
+<section class="split">
+  <div class="side rise"><h2>Over 25 years<br><em>of Sussex pools</em></h2><p class="lede" style="margin-top:28px">Hydrocare is a family-run pool company based at Sheffield Park in East Sussex. The same team designs, builds, repairs and services pools and hot tubs for homes and businesses, so whoever turns up knows how it all fits together.</p><p class="muted">We’re members of SPATA, the Swimming Pool and Allied Trades Association, and our engineers are individual members of ISPE. Construction and installation work is fully guaranteed.</p><div class="btns"><a class="btn ghost" href="/about/">About Hydrocare</a></div></div>
+  <img class="fill" src="/hero/garden.webp" alt="Outdoor swimming pool beside a garden seating area with fields behind" loading="lazy" width="1600" height="1068">
+</section>
 <section class="sec deep"><div class="wrap">
   <div class="headrow rise"><h2>Recent <em>work</em></h2><a class="btn ghost" href="/portfolio/">All projects</a></div>
   <div class="work">{pick.map((p, i) => <a class="rise" href={`/portfolio/${p.slug}/`}><img src={pic(p.img)} alt="" loading="lazy"><div><h3>{projectName(p)[0]}</h3><span>{projectName(p)[1]}</span></div></a>)}</div>
@@ -43,13 +41,13 @@ const items = [
 <Brands />
 </Base>
 <style>.advice{padding-block:clamp(56px,5.5vw,88px)}.advice .card .ph{aspect-ratio:16/10}.advice .card h3{font-size:20px;margin:16px 0 4px}
-.need{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,90px);margin-top:56px;align-items:start}.list a{display:block;text-decoration:none;padding:20px 0;border-top:1px solid rgba(15,34,40,.16)}.list h3{font-size:clamp(30px,3.4vw,50px);font-weight:900;letter-spacing:-.04em;line-height:1.05;transition:color .6s var(--ease)}.list p{margin:6px 0 0;color:var(--slate)}.list a:hover h3,.list a.on h3{color:var(--deepwater)}
-.shots{position:sticky;top:120px;aspect-ratio:4/5;border-radius:3px;overflow:hidden;background:#fff}.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s var(--ease)}.shots .fit{object-fit:contain;padding:12%}.shots .on{opacity:1}
-.two{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,110px);align-items:center}.wide{border-radius:3px;aspect-ratio:3/2;object-fit:cover;width:100%}
+.split{display:grid;grid-template-columns:1fr 1fr}.side{padding:clamp(72px,8vw,130px) clamp(36px,5vw,90px) clamp(72px,8vw,130px) max(var(--pad),calc((100vw - var(--max))/2));align-self:center;min-width:0}.fill{width:100%;height:100%;min-height:min(84vh,860px);object-fit:cover}.light .list{margin-top:44px}.list a{display:block;text-decoration:none;padding:20px 0;border-top:1px solid rgba(15,34,40,.16)}.list h3{font-size:clamp(30px,3.4vw,50px);font-weight:900;letter-spacing:-.04em;line-height:1.05;transition:color .6s var(--ease)}.list p{margin:6px 0 0;color:var(--slate)}.list a:hover h3,.list a.on h3{color:var(--deepwater)}
+.shots{position:relative;overflow:hidden;background:#fff}.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s var(--ease)}.shots .fit{object-fit:contain;padding:12%}.shots .on{opacity:1}
+
 .headrow{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
 .work{display:grid;grid-template-columns:1.9fr 1fr;grid-auto-rows:clamp(210px,18vw,290px);gap:20px}.work a:first-child{grid-row:span 2}.work a:first-child h3{font-size:clamp(34px,3.4vw,54px)}.work a{position:relative;border-radius:3px;overflow:hidden;text-decoration:none}.work img{width:100%;height:100%;object-fit:cover;transition:opacity .8s var(--ease)}.work a:hover img{opacity:.84}.work a div{position:absolute;inset:auto 0 0;padding:90px 28px 24px;background:linear-gradient(0deg,rgba(15,34,40,.92),transparent)}.work span{color:#dfe7e9;font-size:16px;font-weight:600}
 .part{display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center}.part img{height:52px;width:auto;max-width:170px;object-fit:contain;mix-blend-mode:multiply}
-@media(max-width:860px){.need,.two{grid-template-columns:1fr}.shots{display:none}.work{grid-template-columns:1fr;grid-auto-rows:210px;gap:14px}.work a:first-child{grid-row:auto;height:280px}.work{grid-template-rows:280px}}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.side{padding-right:var(--pad)}.fill{min-height:0;height:auto;aspect-ratio:4/3}.shots{display:none}.work{grid-template-columns:1fr;grid-auto-rows:210px;gap:14px}.work a:first-child{grid-row:auto;height:280px}.work{grid-template-rows:280px}}
 .tline{--l:rgba(15,34,40,.2);list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr)}.tline li{position:relative;padding:42px 22px 0 0}.tline li::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--l)}.tline li:last-child::before{right:auto;width:0}.tline li::after{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--sun)}
 .tline b{color:var(--deepwater);font-size:18px;font-weight:800}.tline h3{font-size:22px;line-height:1.2;margin:8px 0 8px}.tline p{margin:0;font-size:17px;line-height:1.5;color:var(--slate)}
 @media(max-width:1100px){.tline{grid-template-columns:1fr}.tline li{padding:0 0 30px 44px}.tline li::before{left:9px;right:auto;top:4px;bottom:-4px;width:2px;height:auto}.tline li::after{top:3px}.tline li:last-child{padding-bottom:0}}

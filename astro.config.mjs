@@ -1,7 +1,16 @@
 import { defineConfig } from 'astro/config';
+import fs from 'node:fs'; import { fileURLToPath } from 'node:url';
+// Adds the description from src/data/photo-alts.json to any photo that hasn't got one
+const photoAlts = { name: 'photo-alts', hooks: { 'astro:build:done': ({ dir }) => {
+  const alts = JSON.parse(fs.readFileSync('src/data/photo-alts.json', 'utf8')), root = fileURLToPath(dir), esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  for (const f of fs.readdirSync(root, { recursive: true })) { if (!String(f).endsWith('.html')) continue; const p = root + '/' + f, h = fs.readFileSync(p, 'utf8');
+    const out = h.replace(/<img\b[^>]*>/g, m => { const s = m.match(/ src="([^"]+)"/)?.[1]; return !alts[s] || /brand-/.test(s) || / data-deco/.test(m) || / alt="[^"]+"/.test(m) ? m : m.replace(/ alt(="")?(?=[\s>])/, '').replace('<img', `<img alt="${esc(alts[s])}"`); }); if (out !== h) fs.writeFileSync(p, out); }
+} } };
 export default defineConfig({
   site: 'https://www.hydrocare.co.uk',
   trailingSlash: 'always',
+  vite: { build: { modulePreload: false } },
+  integrations: [photoAlts],
   build: { format: 'directory' },
   // Old addresses that should keep working
   redirects: {

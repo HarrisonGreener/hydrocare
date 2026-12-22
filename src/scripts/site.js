@@ -17,7 +17,7 @@ fi.addEventListener('input', look); $('form', fd).addEventListener('submit', e =
 // gentle rise
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }); $$('.rise').forEach(e => io.observe(e));
 // photo viewer
-const lb = $('.lb'); $$('.copy .gallery img').forEach(i => { i.tabIndex = 0; const go = () => { const im = $('img', lb); im.src = i.src; im.alt = i.alt; lb.showModal(); }; i.addEventListener('click', go); i.addEventListener('keydown', e => e.key === 'Enter' && go()); }); lb.addEventListener('click', () => lb.close());
+const lb = $('.lb'); $$('.copy .gallery img').forEach(i => { i.tabIndex = 0; i.setAttribute('role', 'button'); i.setAttribute('aria-label', `Enlarge photo: ${i.alt || 'project photo'}`); const go = () => { const im = $('img', lb); im.src = i.src; im.alt = i.alt; lb.showModal(); }; i.addEventListener('click', go); i.addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), go())); }); lb.addEventListener('click', () => lb.close());
 // basket
 const KEY = 'hydrocare-basket'; const gbp = n => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 let mem = []; const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return mem; } }; const write = v => { mem = v; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} draw(); };

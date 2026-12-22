@@ -18,7 +18,7 @@ const tone = (s, i) => s.tone === 'navy' ? 'deep' : i % 2 ? '' : 'light';
 ---
 {a ? <Area a={a} /> : <Base title={p.title} desc={p.desc} img={pic(p.img)} schema={schema} solid={legal}>
 {legal ? <section class="plainhero"><div class="wrap"><h1 style="font-size:clamp(38px,5vw,72px)">{p.h1}</h1></div></section> :
-<section class="phero"><img src={pic(p.img)} alt="" fetchpriority="high"><div class="wrap" style="width:100%"><h1>{p.h1}</h1>{intro && <p class="lede">{intro}</p>}{service && <div class="btns"><a class="btn" href="/book-a-visit/">Book a visit</a><a class="btn ghost" href={`tel:${site.tel}`}>Call {site.phone}</a></div>}{p.slug === 'about' && <div class="btns"><a class="btn" href="/meet-the-team/">Meet the team</a></div>}</div></section>}
+<section class="phero"><img src={pic(p.img)} alt="" fetchpriority="high"><div class="wrap" style="width:100%"><h1>{p.h1}</h1>{intro && <p class="lede">{intro}</p>}{service && <div class="btns"><a class="btn" href="/book-a-visit/">Book a visit</a>{/^(pool-design|pool-construction|swimming-pools)$/.test(p.slug) && <a class="btn ghost" href="/plan-your-pool/">Plan your pool in 3D</a>}<a class="btn ghost" href={`tel:${site.tel}`}>Call {site.phone}</a></div>}{p.slug === 'about' && <div class="btns"><a class="btn" href="/meet-the-team/">Meet the team</a></div>}</div></section>}
 {secs.map((s, i) => <section class={`sec ${legal ? 'light' : tone(s, i)}`} style={legal ? '' : 'padding-block:clamp(56px,7vw,110px)'}><div class="wrap"><div class={`copy ${legal || !service ? 'narrow' : ''}`} set:html={s.html} /></div></section>)}
 {service && <Reviews />}
 </Base>}

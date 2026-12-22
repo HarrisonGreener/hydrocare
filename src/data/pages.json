@@ -66,7 +66,7 @@
  "criminal-records-check-policy": {
   "slug": "criminal-records-check-policy",
   "title": "Criminal Records Check Policy | Hydrocare Leisure Ltd",
-  "desc": "INTRODUCTION",
+  "desc": "How Hydrocare Leisure handles criminal records checks fairly when hiring, and how that information is stored and kept private.",
   "h1": "Criminal Records Check Policy",
   "img": null,
   "sections": [
@@ -79,7 +79,7 @@
  "environmental-policy": {
   "slug": "environmental-policy",
   "title": "Our Environmental Policy For Swimming Pools | Hydrocare Leisure Ltd",
-  "desc": "Hydrocare Lesiure Ltd Environmental Policy",
+  "desc": "How Hydrocare Leisure limits its effect on the environment, from pool energy use and chemicals to materials, waste and travel.",
   "h1": "Our Environmental Policy For Swimming Pools",
   "img": "/img/2021-05-homepage-banner-2.webp",
   "sections": [
@@ -204,7 +204,7 @@
  "our-environmental-mission": {
   "slug": "our-environmental-mission",
   "title": "Our Environmental Mission | Quality Pools | Hydrocare Leisure Ltd",
-  "desc": "Hydrocare are experts on pool construction. See how we tackle this intesive and difficult job to provide you with a quality pool.",
+  "desc": "How Hydrocare cuts the energy, water and waste that go into building, running and looking after swimming pools in Sussex.",
   "h1": "Our Environmental Mission",
   "img": "/img/2020-04-pool-renovation.webp",
   "sections": [
@@ -424,7 +424,7 @@
  "screening-policy": {
   "slug": "screening-policy",
   "title": "Screening Policy | Hydrocare Leisure Ltd",
-  "desc": "INTRODUCTION",
+  "desc": "How Hydrocare Leisure checks new staff before they start work, what is checked, and how personal information is protected.",
   "h1": "Screening Policy",
   "img": null,
   "sections": [
@@ -927,7 +927,7 @@
    },
    {
     "tone": "navy",
-    "html": "<h2>Our swimming pool surveys</h2>\n<div class=\"cols\">\n<div class=\"col\">\n<h3 id=\"home-buyers\">Swimming pool home buyers survey</h3>\n<p>Typically home surveyors will not usually report on the leisure facilities. This is left to a specialist swimming pool engineer like those at Hydrocare Leisure Ltd.</p>\n<p>We offer a comprehensive pool survey service that includes safety checks and recommended works prepared by our qualified senior engineer. We also offer an Efficiency Certification service, where we will provide a certificate that rates the pool and equipment in terms of energy efficiency and eco-friendliness.</p>\n<p>The report may provide you with peace of mind. It may also prove invaluable if you need to renegotiate the purchase price of your dream home and pool.</p>\n</div>\n<div class=\"col\">\n<figure><img src=\"/img/2024-03-pool-survey-cover-example-v2-0.webp\" alt=\"Pool survey example\" loading=\"lazy\"></figure>\n</div>\n</div>\n<div class=\"cols\">\n<div class=\"col\">\n<figure><img src=\"/img/2024-03-pool-survey-example.webp\" alt=\"Example pool survey\" loading=\"lazy\"></figure>\n</div>\n<div class=\"col\">\n<h3 id=\"condition-report\"><strong>Swimming pool condition reports</strong></h3>\n<p>Your pool may look perfect at first glance. A swimming pool surveyor knows where to look for signs of wear or items that may require urgent attention.</p>\n<p>If you are selling your home, any prospective buyer will be reassured if you have taken the time to have your pool inspected by one of our expert engineers. This can be presented to them as part of the house sale details. It adds a level of detail and reassurance that may otherwise become a deal-breaker for some customers.</p>\n<p>The Hydrocare Maintenance and Condition Report is less detailed than a full Pool Survey Report. However, it still involves a review of numerous aspects of your pool and equipment, and we provide a rating for each component we review.</p>\n</div>\n</div>"
+    "html": "<h2>Our swimming pool surveys</h2>\n<div class=\"cols\">\n<div class=\"col\">\n<h3 id=\"home-buyers\">Swimming pool home buyers survey</h3>\n<p>Typically home surveyors will not usually report on the leisure facilities. This is left to a specialist swimming pool engineer like those at Hydrocare Leisure Ltd.</p>\n<p>We offer a comprehensive pool survey service that includes safety checks and recommended works prepared by our qualified senior engineer. We also offer an Efficiency Certification service, where we will provide a certificate that rates the pool and equipment in terms of energy efficiency and eco-friendliness.</p>\n<p>The report may provide you with peace of mind. It may also prove invaluable if you need to renegotiate the purchase price of your dream home and pool.</p>\n</div>\n<div class=\"col\">\n<figure><img src=\"/img/pool-survey-cover.webp\" alt=\"Cover of an example Hydrocare swimming pool survey\" loading=\"lazy\"></figure>\n</div>\n</div>\n<div class=\"cols\">\n<div class=\"col\">\n<figure><img src=\"/img/pool-survey-inside.webp\" alt=\"Two pages of an example pool survey, with what was checked and the pool’s measurements\" loading=\"lazy\"></figure>\n</div>\n<div class=\"col\">\n<h3 id=\"condition-report\"><strong>Swimming pool condition reports</strong></h3>\n<p>Your pool may look perfect at first glance. A swimming pool surveyor knows where to look for signs of wear or items that may require urgent attention.</p>\n<p>If you are selling your home, any prospective buyer will be reassured if you have taken the time to have your pool inspected by one of our expert engineers. This can be presented to them as part of the house sale details. It adds a level of detail and reassurance that may otherwise become a deal-breaker for some customers.</p>\n<p>The Hydrocare Maintenance and Condition Report is less detailed than a full Pool Survey Report. However, it still involves a review of numerous aspects of your pool and equipment, and we provide a rating for each component we review.</p>\n</div>\n</div>"
    },
    {
     "tone": "l-grey",
@@ -987,7 +987,7 @@
  "terms-and-conditions": {
   "slug": "terms-and-conditions",
   "title": "Terms and Conditions | Hydrocare Leisure Ltd",
-  "desc": "Hydrocare Lesiure Ltd Terms & Conditions of business",
+  "desc": "The terms and conditions that apply when Hydrocare Leisure builds, services or repairs your pool or hot tub, or you buy from the shop.",
   "h1": "Terms and Conditions",
   "img": "/img/2025-07-hydrocare-lifestyle.webp",
   "sections": [

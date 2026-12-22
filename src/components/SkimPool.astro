@@ -1,0 +1,31 @@
+---
+// A small game at the bottom of the footer, for computers only. The page carries just the button: src/scripts/skim.js loads when it is clicked.
+---
+<section class="skim" aria-label="Skim the pool, a small game">
+  <button class="skim-invite" type="button"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.500 9.500 6-6 7 4.500.5 6-5 .5-4 2.500Z M6.500 6.500l7.500 8 M10 13l6-5.500 M15.500 13.500 23 23" /></svg><span>Skim the pool, a 30-second game</span></button>
+  <div class="skim-game" hidden>
+    <div class="skim-bar"><span>Leaves scooped <strong class="skim-score">0</strong></span><span>Seconds left <strong class="skim-time">30</strong></span><button class="skim-close" type="button">Close</button></div>
+    <div class="skim-stage">
+      <canvas class="skim-water" width="1200" height="640" tabindex="-1" role="application" aria-label="The pool. Arrow keys move the net, the space bar scoops, Escape closes the game."></canvas>
+      <div class="skim-card"><h2 class="skim-title">Skim the pool</h2><p class="skim-text"></p><button class="btn skim-go" type="button">Start</button></div>
+    </div>
+    <p class="skim-say" role="status"></p>
+  </div>
+</section>
+<style>
+.skim{display:none;position:relative;margin-top:36px;text-align:center;font-size:16px}
+@media(min-width:861px) and (hover:hover) and (pointer:fine){:global(.js) .skim{display:block}}
+.skim [hidden]{display:none}
+.skim-invite{display:inline-flex;align-items:center;gap:12px;padding:12px 16px;background:none;border:0;border-radius:2px;color:var(--mist);font-weight:600;cursor:pointer;transition:color .6s var(--ease)}.skim-invite:hover{color:#fff}.skim-invite svg{color:var(--sky)}
+.skim-game{opacity:0;transition:opacity .9s var(--ease)}.skim-game.skim-on{opacity:1}
+.skim-bar{display:flex;align-items:center;gap:32px;min-height:60px;padding-inline:var(--pad);color:var(--mist)}.skim-bar strong{display:inline-block;min-width:1.6em;margin-left:6px;color:#fff;font-size:22px;font-weight:800;text-align:left;font-variant-numeric:lining-nums tabular-nums}
+.skim-close{margin-left:auto;padding:10px 0 10px 16px;background:none;border:0;font-weight:700;cursor:pointer;transition:color .6s var(--ease)}.skim-close:hover{color:var(--sun)}
+.skim-stage{position:relative;height:clamp(340px,100svh - 148px,62vw);overflow:hidden}.skim-water{display:block;width:100%;height:100%;background:var(--deepwater)}.skim-water:focus{outline:0}.skim-stage:has(.skim-water:focus-visible){outline:3px solid var(--sun);outline-offset:-3px}
+.skim-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:rgba(15,34,40,.74);opacity:0;visibility:hidden;transition:opacity .7s var(--ease),visibility 0s .7s}.skim-card.skim-on{opacity:1;visibility:visible;transition:opacity .7s var(--ease)}
+.skim-title{font-size:clamp(30px,3.4vw,46px)}.skim-text{max-width:26em;margin:0 0 8px;font-size:19px;line-height:1.5}
+.skim-say{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+<script>
+const root = document.querySelector<HTMLElement>('.skim')!, btn = root.querySelector<HTMLButtonElement>('.skim-invite')!, words = btn.querySelector('span')!;
+btn.addEventListener('click', async () => { if (btn.ariaBusy === 'true') return; btn.ariaBusy = 'true'; try { (await import('../scripts/skim.js')).open(root); } catch { words.textContent = 'The game isn’t loading. Please try again.'; } btn.ariaBusy = 'false'; });
+</script>

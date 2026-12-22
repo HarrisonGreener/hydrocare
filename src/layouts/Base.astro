@@ -1,5 +1,6 @@
 ---
 import Cookies from '../components/Cookies.astro';
+import SkimPool from '../components/SkimPool.astro';
 import '../styles/site.css';
 import site from '../data/site.json'; import icons from '../data/social-icons.json'; import nav from '../data/nav.json';
 const q = encodeURIComponent(`${site.name}, ${site.address.join(', ')}`), go = `https://www.google.com/maps/search/?api=1&query=${q}`;
@@ -52,6 +53,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [biz, ..
   </div>
   <div class="small"><span>© {new Date().getFullYear()} {site.name}</span><span>Company {site.company}</span><span>VAT {site.vat}</span><a href="/privacy-policy/">Privacy</a><a href="/cookie-policy-uk/">Cookies</a><button type="button" data-cookies>Cookie settings</button><a href="/terms-and-conditions/">Terms</a><a href="/criminal-records-check-policy/">Criminal records checks</a><a href="/screening-policy/">Screening</a></div>
 </div>
+<SkimPool />
 <p class="by"><a href="https://harrisongreener.co.uk/work-with-me/">Designed and built by Harrison Greener</a></p>
 </footer><div class="hz"></div>
 <dialog class="drawer" aria-label="Basket"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:34px">Basket</h2><button class="chip" type="button" data-close>Close</button></div><div data-lines style="flex:1;overflow:auto;margin-top:12px"></div><div data-foot><div class="total"><span>Total</span><span data-total></span></div><div class="btns" style="margin-top:14px"><a class="btn" style="flex:1" href="/checkout/">Check out</a><a class="btn ghost" href="/basket/">View basket</a></div></div></dialog>

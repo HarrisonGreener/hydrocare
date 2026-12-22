@@ -1,0 +1,5 @@
+---
+import reviews from '../data/reviews.json'; const { n = 3 } = Astro.props;
+---
+<section class="sec"><div class="wrap"><h2 class="rise">What customers<br><em>say on Google.</em></h2><div class="rv">{reviews.slice(0, n).map(r => <figure class="rise"><blockquote>{r.text}</blockquote><figcaption><b>{r.name}</b> <span class="muted">{r.date}</span></figcaption></figure>)}</div></div></section>
+<style>.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(32px,4vw,64px);margin-top:56px}figure{margin:0}blockquote{margin:0 0 20px;font-size:20px;line-height:1.5}</style>

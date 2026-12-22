@@ -1,0 +1,5 @@
+---
+import Article from '../../components/Article.astro'; import posts from '../../data/posts.json';
+export const getStaticPaths = () => posts.map(p => ({ params: { slug: p.slug }, props: { p, more: [...posts.filter(q => q !== p && q.cat[0] === p.cat[0]), ...posts.filter(q => q.cat[0] !== p.cat[0])].slice(0, 3) } }));
+---
+<Article {...Astro.props} base="/news/" section="Advice" />

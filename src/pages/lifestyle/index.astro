@@ -1,0 +1,5 @@
+---
+import Base from '../../layouts/Base.astro'; import posts from '../../data/lifestyle.json'; import pages from '../../data/pages.json'; import { pic } from '../../lib/content.js'; const p = pages.lifestyle;
+---
+<Base title={p.title} desc={p.desc} solid><section class="plainhero"><div class="wrap"><h1>Life by <em>the pool.</em></h1><p class="lede" style="margin-top:28px">Morning swims, afternoon family fun and evening dips under the stars. Ideas for making the most of your pool.</p></div></section>
+<section class="sec light"><div class="wrap grid">{posts.map(m => <a class="card" href={`/lifestyle/${m.slug}/`}><div class="ph"><img src={pic(m.img)} alt="" loading="lazy"></div><h3>{m.h1}</h3></a>)}</div></section></Base>

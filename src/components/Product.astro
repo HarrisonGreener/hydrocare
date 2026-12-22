@@ -1,0 +1,7 @@
+---
+import { from, pic } from '../lib/content.js'; const { p } = Astro.props; const many = p.variants.length > 1; const url = `/product/${p.slug}/`;
+---
+<article class="prod" data-cat={p.catSlug} data-price={p.price} data-name={p.name} data-text={`${p.name} ${p.cat} ${p.blurb}`.toLowerCase()}>
+  <a class="ph" href={url} tabindex="-1" aria-hidden="true"><img src={pic(p.gallery[0])} alt="" loading="lazy" width="500" height="500"></a>
+  <div class="in"><h3><a href={url}>{p.name}</a></h3><p>{p.blurb}</p><div class="row"><span class="price">{from(p)}</span>{!p.stock ? <span class="out">Out of stock</span> : many ? <a class="btn" href={url}>Choose</a> : <button class="btn" type="button" data-add={JSON.stringify({ id: p.slug, name: p.name, price: p.price, img: p.gallery[0] })}>Add</button>}</div></div>
+</article>

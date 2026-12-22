@@ -1,0 +1,12 @@
+{
+  "preview": true,
+  "name": "Hydrocare Leisure Ltd",
+  "phone": "01444 236578", "tel": "+441444236578", "email": "enquiries@hydrocare.co.uk",
+  "address": ["Unit 12 Sheffield Park Business Estate", "East Grinstead Road, Sheffield Park", "Uckfield, East Sussex", "TN22 3FB"],
+  "hours": ["April to October: Mon to Fri, 8am to 5pm", "November to March: Mon to Fri, 8am to 4pm"],
+  "geo": [50.991453992868315, 0.001024433372142631],
+  "company": "12050769", "vat": "341332832",
+  "social": { "Facebook": "https://www.facebook.com/hydrocarepools", "Instagram": "https://www.instagram.com/hydrocareleisureltd/", "LinkedIn": "https://www.linkedin.com/company/hydrocare-leisure-limited/" },
+  "formEndpoint": "",
+  "checkoutEndpoint": ""
+}

@@ -1,0 +1,27 @@
+{
+ "/img/help-green.webp": {
+  "source": "https://images.unsplash.com/photo-1787213187053-5b9135307665",
+  "found": "search: green algae",
+  "licence": "Unsplash Licence, free for commercial use. Swap for a Hydrocare photo when there is one."
+ },
+ "/img/help-cloudy.webp": {
+  "source": "https://images.unsplash.com/photo-1564751531853-4eace2746ae9",
+  "found": "search: pool water",
+  "licence": "Unsplash Licence, free for commercial use. Swap for a Hydrocare photo when there is one."
+ },
+ "/img/help-testing.webp": {
+  "source": "https://images.unsplash.com/photo-1614667288602-9ac6e37318a7",
+  "found": "search: pool water",
+  "licence": "Unsplash Licence, free for commercial use. Swap for a Hydrocare photo when there is one."
+ },
+ "/img/hot-tub-garden.webp": {
+  "source": "https://images.unsplash.com/photo-1772040942277-b194d9d0b648",
+  "found": "https://unsplash.com/photos/hot-tub-on-a-wooden-deck-surrounded-by-lush-garden-5uq6nHOYRfw",
+  "licence": "Unsplash Licence, free for commercial use. Swap for a Hydrocare photo when there is one."
+ },
+ "/img/cold-water.webp": {
+  "source": "https://images.unsplash.com/photo-1721244093792-d77b90afe3bf",
+  "found": "search: pool water",
+  "licence": "Unsplash Licence, free for commercial use. Swap for a Hydrocare photo when there is one."
+ }
+}

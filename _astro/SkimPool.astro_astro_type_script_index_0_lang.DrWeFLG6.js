@@ -1,0 +1,1 @@
+import{t as e}from"./preload-helper.DujfdzVc.js";var t=document.querySelector(`.skim`),n=new IntersectionObserver(async([r])=>{if(r.isIntersecting){n.disconnect();try{(await e(async()=>{let{mount:e}=await import(`./skim.BvAqKXCL.js`);return{mount:e}},[])).mount(t)}catch{t.style.display=`none`}}},{rootMargin:`500px`});n.observe(t);

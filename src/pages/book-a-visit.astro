@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro'; import site from '../data/site.json'; 
 ---
 <Base title="Book a Visit | Pools & Hot Tubs in Sussex | Hydrocare" desc="Book a visit from Hydrocare for a new pool, renovation, servicing, repair, survey or hot tub in Sussex, Surrey or Kent. Quotes are free." solid>
 <section class="light" style="padding:150px 0 110px;min-height:100vh"><div class="wrap bk"><form id="f" novalidate><h1>Book <em>a visit</em></h1><p id="prog" class="muted" role="status" style="font-weight:700">Step 1 of 4</p>
-<p class="dsn" id="dsn" hidden><b>Your pool design is attached</b><span></span><a href="/build-your-pool/">Change it</a></p>
+<p class="dsn" id="dsn" hidden><b>Your design is attached</b><span></span><a href="/build-your-pool/">Change it</a></p>
 <fieldset><legend>What do you need?</legend><div class="jobs">{jobs.map(([t, d]) => <label><input type="radio" name="job" value={t} required><b>{t}</b><span>{d}</span></label>)}</div></fieldset>
 <fieldset hidden><legend>Where is it?</legend><label class="field">Postcode<input name="postcode" autocomplete="postal-code" required maxlength="8" style="max-width:220px"></label><label class="field">Anything we should know?<textarea name="notes" rows="4"></textarea></label></fieldset>
 <fieldset hidden><legend>Which days suit you?</legend><div class="days">{days.map(d => <label><input type="checkbox" name="days" value={d}><b>{d}</b></label>)}</div><p class="muted">Pick as many as you like. We’ll call to agree a time.</p></fieldset>

@@ -1,29 +1,44 @@
 ---
 // The pool planner. The page is light until Start is pressed: only then does the 3D part load.
 import { trail } from '../lib/trail.js'; import Base from '../layouts/Base.astro'; import site from '../data/site.json';
-import { choices, extras, range, start } from '../scripts/planner-shapes.js';
-const sizes = [['length', 'Length'], ['width', 'Width'], ['depth', 'Deep end']];
+import { choices, extras, tubExtras, range, start, poolSizes, tubs } from '../scripts/planner-shapes.js';
+const slide = { length: 'Length', width: 'Width', depth: 'Depth', margin: 'Paving round the pool', tl: 'Length', tw: 'Width', th: 'Height', turn: 'Turn' }, unit = k => (k === 'turn' ? '°' : ' m');
+// Groups of choices: [which designs show it, heading, open to begin with, parts]
+const groups = [
+  ['pool both', 'Pool shape and size', true, [['ready', poolSizes, 'pool'], ['pick', 'shape', 'Shape'], ['range', 'length', 'width', 'depth'], ['hold'], ['pick', 'floor', 'Floor']]],
+  ['tub both', 'Hot tub', true, [['ready', tubs, 'tub'], ['pick', 'tshape', 'Shape'], ['range', 'tl', 'tw', 'th'], ['sw', 'shell', 'Inside'], ['sw', 'cabinet', 'Outside'], ['pick', 'setting', 'How it stands'], ['check', tubExtras, 'Extras']]],
+  ['both', 'Where the hot tub goes', true, [['say', 'Drag the hot tub in the picture, or choose a side of the pool.'], ['pick', 'spot'], ['range', 'turn']]],
+  ['pool both', 'Pool finish', false, [['sw', 'finish']]],
+  ['pool tub both', 'Paving', false, [['sw', 'paving'], ['sw', 'edge', 'Pool edge', 'pool both'], ['range', 'margin']]],
+  ['pool both', 'Pool extras', false, [['check', extras]]],
+  ['pool tub both', 'Light colour', false, [['sw', 'light']]],
+];
 ---
-<Base title="Build Your Pool in 3D | Hydrocare, Sussex" desc="Try pool shapes, sizes, finishes and paving in 3D, then send your design to Hydrocare when you book a visit. Free, with no sign-up." img="/img/planner.webp" schema={[trail(Astro.site, ['Pools', '/swimming-pools/'], ['Build your pool', '/build-your-pool/'])]}>
+<Base title="Build Your Pool or Hot Tub in 3D | Hydrocare, Sussex" desc="Design a pool, a hot tub or both in 3D, see them in your garden, then send the design to Hydrocare when you book a visit. Free, with no sign-up." img="/img/planner.webp" schema={[trail(Astro.site, ['Pools', '/swimming-pools/'], ['Build your pool', '/build-your-pool/'])]}>
 <section class="pp" id="planner">
   <div class="stage" id="stage"><img class="poster" src="/img/planner.webp" alt="3D garden at dusk with a lit rectangular pool, stone paving and two loungers" fetchpriority="high">
-    <div class="intro" id="intro"><div class="wrap"><h1>Build <em>your pool</em></h1><p class="lede">Choose a shape, size and finish and see it in 3D. Then bring it with you when you book a visit.</p><div class="btns"><button class="btn" type="button" id="start">Start building</button></div><p class="note" id="msg" role="status">For visualisation only. Designing your pool needs a visit from our team.</p></div></div>
-    <span class="dim" data-dim="length" hidden></span><span class="dim" data-dim="width" hidden></span>
+    <div class="intro" id="intro"><div class="wrap"><h1>Build <em>your pool</em></h1><p class="lede">Design a pool, a hot tub or both, and see them in 3D. Then bring your design with you when you book a visit.</p><div class="btns"><button class="btn" type="button" id="start">Start building</button></div><p class="note" id="msg" role="status">For visualisation only. Designing your pool needs a visit from our team.</p></div></div>
+    <span class="dim" data-dim="length" hidden></span><span class="dim" data-dim="width" hidden></span><span class="dim move" data-dim="tub" hidden>Drag to move</span>
     <div class="views" hidden><div role="group" aria-label="Time of day"><button type="button" data-night="0" aria-pressed="true">Day</button><button type="button" data-night="1" aria-pressed="false">Evening</button></div><div role="group" aria-label="View"><button type="button" data-view="corner">Corner</button><button type="button" data-view="side">Side</button><button type="button" data-view="above">From above</button></div></div>
     <button class="btn garden" id="garden" type="button" hidden>See it in your garden</button>
+    <a class="btn garden" id="apple" rel="ar" hidden><img src="/img/ar.svg" alt="" width="24" height="24"><span>See it in your garden</span></a>
     <p class="only" hidden>For visualisation only. Designing your pool needs a visit from our team.</p>
   </div>
-  <form class="panel" id="panel" hidden aria-label="Your pool">
+  <form class="panel" id="panel" hidden aria-label="Your design">
+    <p class="vh" role="heading" aria-level="1">Build your pool</p>
     <div class="opts">
-      <fieldset><legend>Shape</legend><div class="pick">{choices.shape.map(([v, l]) => <label><input type="radio" name="shape" value={v} checked={v === start.shape}><span>{l}</span></label>)}</div></fieldset>
-      <fieldset><legend>Size</legend>{sizes.map(([k, l]) => <label class="rng"><span>{l}<output data-out={k}>{start[k]} m</output></span><input type="range" name={k} min={range[k][0]} max={range[k][1]} step={range[k][2]} value={start[k]}></label>)}<p class="hold" id="hold"></p></fieldset>
-      {[['finish', 'Finish'], ['paving', 'Paving']].map(([k, l]) => <fieldset><legend>{l}</legend><div class="pick sw">{choices[k].map(([v, n, c]) => <label><input type="radio" name={k} value={v} checked={v === start[k]}><span><i style={`background:${c}`}></i>{n}</span></label>)}</div></fieldset>)}
-      <fieldset><legend>Extras</legend><div class="pick">{extras.map(([k, l]) => <label><input type="checkbox" name={k} checked={start[k]}><span>{l}</span></label>)}</div></fieldset>
+      <fieldset class="first"><legend>What are you planning?</legend><div class="pick three">{choices.what.map(([v, l]) => <label><input type="radio" name="what" value={v} checked={v === start.what}><span>{l}</span></label>)}</div></fieldset>
+      {groups.map(([on, title, open, parts]) => <details data-for={on} open={open}><summary>{title}</summary><div class="in">{parts.map(([kind, k, l, only]) =>
+        kind === 'say' ? <p class="hold">{k}</p> : kind === 'hold' ? <p class="hold" id="hold"></p>
+        : kind === 'ready' ? <div role="group" aria-label="Ready-made sizes"><p class="sub">Start with a size</p><div class="pick">{k.map(([n], i) => <button type="button" data-ready={l} data-i={i} aria-pressed="false">{n}</button>)}</div></div>
+        : kind === 'range' ? <div>{[k, l, only].filter(Boolean).map(n => <label class="rng" data-rng={n}><span>{slide[n]}<output data-out={n}>{start[n]}{unit(n)}</output></span><input type="range" name={n} min={range[n][0]} max={range[n][1]} step={range[n][2]} value={start[n]}></label>)}</div>
+        : <fieldset data-for={only}>{l ? <legend class="sub">{l}</legend> : <legend class="vh">{title}</legend>}<div class={kind === 'sw' ? 'pick sw' : 'pick'}>{kind === 'check' ? k.map(([v, n]) => <label><input type="checkbox" name={v} checked={start[v]}><span>{n}</span></label>) : choices[k].map(([v, n, c]) => <label><input type="radio" name={k} value={v} checked={v === start[k]}><span>{kind === 'sw' && <i style={`background:${c || 'linear-gradient(135deg,#d9c4a0 50%,#a9adac 50%)'}`}></i>}{n}</span></label>)}</div></fieldset>)}</div></details>)}
+      <p id="sum" aria-live="polite"></p>
     </div>
-    <div class="send"><p id="sum" aria-live="polite"></p><a class="btn" id="book" href="/book-a-visit/">Book a visit with this design</a></div>
+    <div class="send"><a class="btn" id="book" href="/book-a-visit/">Book a visit with this design</a></div>
   </form>
 </section>
-<dialog class="scan" id="scan" aria-labelledby="scant"><h2 id="scant">See it in <em>your garden</em></h2><div class="qr" id="qr" role="img" aria-label="Code to scan with your phone"></div><p id="scanmsg"></p><button class="btn" type="button" id="shut">Close</button></dialog>
+<dialog class="scan" id="scan" aria-labelledby="scant"><h2 id="scant">See it in <em>your garden</em></h2><div class="qr" id="qr" role="img" aria-label="Code to scan with your phone"></div><p id="scanmsg"></p><button class="btn" type="button" id="copy" hidden>Copy the link</button><button class="btn" type="button" id="shut">Close</button></dialog>
 <div class="cam" id="cam" hidden><p data-say role="status"></p><p class="warn">For visualisation only. Designing your pool needs a visit from our team.</p><div><button class="btn" type="button" data-again hidden>Move it</button><button class="btn" type="button" data-done>Close</button></div></div>
 <noscript><p class="wrap" style="padding-block:40px">The planner needs JavaScript. You can still <a href="/book-a-visit/">book a visit</a> or call {site.phone}.</p></noscript>
 </Base>
@@ -35,54 +50,69 @@ const sizes = [['length', 'Length'], ['width', 'Width'], ['depth', 'Deep end']];
 .dim{position:absolute;left:0;top:0;z-index:2;background:var(--sun);color:var(--night);font-size:16px;font-weight:800;line-height:1;padding:7px 10px;border-radius:2px;pointer-events:none;white-space:nowrap;will-change:transform}
 .views{position:absolute;left:24px;right:24px;top:20px;z-index:3;display:flex;flex-wrap:wrap;gap:12px;pointer-events:none}.views[hidden]{display:none}.views div{display:flex;background:rgba(15,34,40,.88);border-radius:3px;padding:4px;pointer-events:auto}.views button{background:none;border:0;border-radius:2px;min-height:44px;padding:0 16px;font-size:16px;font-weight:700;cursor:pointer;transition:background .4s var(--ease),color .4s var(--ease)}.views button:hover{color:var(--sun)}.views button[aria-pressed=true]{background:#fff;color:var(--night)}
 .only{position:absolute;left:24px;bottom:18px;z-index:3;margin:0;max-width:calc(100% - 48px);background:rgba(15,34,40,.88);border-radius:3px;padding:9px 14px;font-size:16px;line-height:1.35;font-weight:600}
-.garden{position:absolute;left:24px;bottom:78px;z-index:3}.garden[hidden]{display:none}
+.dim.move{background:rgba(15,34,40,.88);color:#fff}.garden{position:absolute;left:24px;bottom:78px;z-index:3}#apple{gap:10px}#apple img{width:24px;height:24px}#apple[aria-disabled]{opacity:.75;pointer-events:none}#copy{margin-bottom:14px}#copy[hidden]{display:none}.garden[hidden]{display:none}
 .scan{border:0;border-radius:4px;padding:36px;max-width:min(440px,calc(100vw - 40px));background:#fff;color:var(--night);text-align:center}.scan::backdrop{background:rgba(15,34,40,.8)}.scan h2{font-size:34px;color:var(--night)}.scan h2 em{color:var(--deepwater)}.scan p{font-size:18px;margin:0 0 24px}.qr{width:230px;margin:22px auto}.qr:empty{display:none}.qr :global(svg){display:block;width:100%;height:auto}.scan .btn{justify-content:center}
 .cam{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px 16px 32px;text-align:center;touch-action:none}.cam[hidden]{display:none}.cam p{margin:0;background:rgba(15,34,40,.88);border-radius:3px;padding:12px 18px;font-size:19px;font-weight:700}.cam .warn{margin-top:auto;font-size:15px;font-weight:600}.cam div{display:flex;gap:10px}
-.panel{display:flex;flex-direction:column;min-height:0;background:var(--deep)}.panel[hidden]{display:none}.opts{flex:1;overflow:auto;padding:26px 28px;display:grid;gap:28px;align-content:start}fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-size:21px;font-weight:800;letter-spacing:-.02em;padding:0;margin-bottom:12px}
+.panel{display:flex;flex-direction:column;min-height:0;background:var(--deep)}.panel[hidden]{display:none}.opts{flex:1;overflow:auto;padding:26px 28px 0;display:grid;align-content:start}fieldset{border:0;margin:0;padding:0;min-width:0}legend,summary{font-size:21px;font-weight:800;letter-spacing:-.02em;padding:0}legend{margin-bottom:12px}.sub{font-size:17px;font-weight:700;letter-spacing:0;margin:0 0 10px;color:#fff}details{border-top:1px solid var(--line)}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:62px}summary::-webkit-details-marker{display:none}.opts summary::before{content:none}.opts summary::after{content:"";background:none;position:static;margin:0;width:10px;height:10px;border:solid var(--sun);border-width:0 3px 3px 0;transform:rotate(45deg);margin-right:6px;transition:transform .4s var(--ease)}.opts details[open]>summary::after{transform:rotate(225deg)}summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}.in{display:grid;gap:22px;padding:4px 0 28px}.in>*{min-width:0}[data-for][hidden],.rng[hidden]{display:none}.first{padding-bottom:26px}.pick.three{grid-template-columns:repeat(3,1fr)}.pick.three span{padding-inline:6px;justify-content:center}.pick button{min-height:48px;padding:8px 14px;border:2px solid rgba(255,255,255,.3);border-radius:3px;background:none;font-size:16px;font-weight:700;text-align:left;cursor:pointer;transition:border-color .4s var(--ease),background .4s var(--ease)}.pick button:hover{border-color:#fff}.pick button[aria-pressed=true]{border-color:var(--sun);background:rgba(249,135,67,.16)}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pick label{position:relative;cursor:pointer}.pick input{position:absolute;opacity:0;inset:0}.pick span{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 14px;border:2px solid rgba(255,255,255,.3);border-radius:3px;font-size:16px;font-weight:700;line-height:1.2;transition:border-color .4s var(--ease),background .4s var(--ease)}.pick label:hover span{border-color:#fff}.pick :checked+span{border-color:var(--sun);background:rgba(249,135,67,.16)}.pick :focus-visible+span{outline:3px solid var(--sun);outline-offset:3px}.sw i{width:26px;height:26px;border-radius:50%;flex:none;border:2px solid rgba(255,255,255,.7)}
 .rng{display:block;margin-bottom:14px}.rng span{display:flex;justify-content:space-between;font-size:17px;font-weight:700}.rng output{font-weight:800;color:var(--sun)}.rng input{width:100%;height:32px;margin:0;accent-color:var(--sun);cursor:pointer}.hold{margin:0;font-size:16px;color:var(--mist)}
-.send{padding:18px 28px 22px;border-top:1px solid var(--line);background:var(--night)}.send p{margin:0 0 14px;font-size:16px;line-height:1.45}.send .btn{width:100%;justify-content:center}
+.send{padding:18px 28px 22px;border-top:1px solid var(--line);background:var(--night)}#sum{border-top:1px solid var(--line);margin:0;padding:22px 0 28px;font-size:17px;line-height:1.5}.send .btn{width:100%;justify-content:center}
 @media(max-width:1100px){.pp.on{grid-template-columns:minmax(0,1fr) 340px}.opts{padding-inline:20px}.send{padding-inline:20px}}
 @media(max-width:800px){.pp.on{height:auto;min-height:0;display:block;padding-top:72px}.on .stage{position:sticky;top:72px;height:46svh;min-height:290px;z-index:2}.opts{overflow:visible;padding:24px 20px}.views{left:10px;right:10px;top:10px;gap:6px;justify-content:space-between}.views button{padding:0 9px;font-size:15px}.views div{padding:2px}.garden{left:10px;bottom:66px;min-height:44px;padding:10px 16px;font-size:16px}.only{left:10px;bottom:10px;max-width:calc(100% - 20px);font-size:14px;padding:6px 10px}.dim{font-size:14px;padding:5px 8px}.send{padding:18px 20px 32px}.stage::after{background:rgba(15,34,40,.62)}}
 @media(max-width:800px) and (max-height:520px){.on .stage{position:relative;top:0;height:80svh}}
 </style>
 <script>
-import { choices, extras, describe, pack, unpack, outline, area, shallow } from '../scripts/planner-shapes.js';
+import { choices, extras, tubExtras, tidy, poolSizes, tubs, describe, pack, unpack, outline, area, shallow } from '../scripts/planner-shapes.js';
 const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!, root = $('#planner'), panel = $<HTMLFormElement>('#panel'), stage = $('#stage'), begin = $<HTMLButtonElement>('#start'), msg = $('#msg'), book = $<HTMLAnchorElement>('#book');
-const still = matchMedia('(prefers-reduced-motion:reduce)').matches; let d: any = unpack(location.hash.slice(1)), plan: any;
-const field = (n: string) => panel.elements.namedItem(n) as any;
-const show = () => { for (const k of ['shape', 'finish', 'paving', 'length', 'width', 'depth']) field(k).value = String(d[k]); extras.forEach(([k]) => (field(k as string).checked = d[k as string])); };
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches; let d: any = location.hash === '#what=tub' ? { ...unpack(''), what: 'tub' } : unpack(location.hash.slice(1)), plan: any;
+const field = (n: string) => panel.elements.namedItem(n) as any, ranges = [...panel.querySelectorAll<HTMLInputElement>('input[type=range]')].map(i => i.name), ticks = [...extras, ...tubExtras].map(e => e[0] as string), size = (n: number) => +n.toFixed(2);
+const show = () => { for (const k of Object.keys(choices)) if (k === 'spot' && d.spot === 'free') field(k).forEach((r: any) => (r.checked = false)); else field(k).value = d[k]; for (const k of ranges) field(k).value = String(d[k]); ticks.forEach(k => (field(k).checked = d[k])); };
+const same = (o: any) => Object.entries(o).every(([k, v]) => d[k] === v);
 const text = () => {
-  for (const k of ['length', 'width', 'depth']) { $(`[data-out=${k}]`).textContent = `${d[k]} m`; field(k).setAttribute('aria-valuetext', `${d[k]} metres`); }
+  const round = d.shape === 'round', square = d.tshape === 'square', unit = (k: string) => (k === 'turn' ? '°' : ' m');
+  document.querySelectorAll<HTMLElement>('#panel [data-for]').forEach(e => (e.hidden = !e.dataset.for!.split(' ').includes(d.what)));
+  $('[data-rng=width]').hidden = round; $('[data-rng=tw]').hidden = !square; $('[data-rng=margin]').hidden = d.what === 'tub';
+  $('[data-rng=length] span').firstChild!.textContent = round ? 'Across' : 'Length'; $('[data-rng=tl] span').firstChild!.textContent = square ? 'Length' : 'Across'; $('[data-rng=depth] span').firstChild!.textContent = d.floor === 'flat' ? 'Depth' : 'Deep end'; field('length').max = round ? 8 : 20; field('tl').max = square ? 6 : 3;
+  for (const k of ranges) { field(k).value = String(d[k]); $(`[data-out=${k}]`).textContent = size(d[k]) + unit(k); field(k).setAttribute('aria-valuetext', `${size(d[k])} ${k === 'turn' ? 'degrees' : 'metres'}`); }
+  panel.querySelectorAll<HTMLElement>('[data-ready]').forEach(b => b.setAttribute('aria-pressed', String(same((b.dataset.ready === 'pool' ? poolSizes : tubs)[+b.dataset.i!][1]))));
   const m2 = area(outline(d)), litres = Math.round(m2 * ((shallow(d) + d.depth) / 2 - .12)) * 1000;
   $('#hold').textContent = `About ${Math.round(m2)} m² of water, holding roughly ${litres.toLocaleString('en-GB')} litres.`; $('#sum').textContent = describe(d);
-  $('[data-dim=length]').textContent = `${d.length} m`; $('[data-dim=width]').textContent = `${d.width} m`;
-  const u = new URL(book.href); u.searchParams.set('job', 'New pool'); u.searchParams.set('design', pack(d)); book.href = u.href; history.replaceState(null, '', '#' + pack(d));
+  const tub = d.what === 'tub'; $('[data-dim=length]').textContent = `${tub ? d.tl : d.length} m`; $('[data-dim=width]').textContent = `${tub ? d.tw : d.width} m`;
+  const u = new URL(book.href); u.searchParams.set('job', tub ? 'Hot tub' : 'New pool'); u.searchParams.set('design', pack(d)); book.href = u.href; history.replaceState(null, '', '#' + pack(d)); ready();
 };
-const labels = (at: any) => { for (const k in at) { const e = $(`[data-dim=${k}]`); e.hidden = !at[k].show; e.style.transform = `translate(${at[k].x}px,${at[k].y}px) translate(-50%,-50%)`; } };
+const redraw = () => { plan.update(d); text(); };
+const labels = (at: any) => { for (const e of document.querySelectorAll<HTMLElement>('[data-dim]')) { const q = at[e.dataset.dim!]; e.hidden = !q?.show; if (q?.show) e.style.transform = `translate(${q.x}px,${q.y}px) translate(-50%,-50%)`; } };
 begin.addEventListener('click', async () => {
   begin.disabled = true; begin.textContent = 'Loading…';
   try {
     const { createPlanner } = await import('../scripts/planner-scene.js'); show(); root.classList.add('on'); panel.hidden = false; document.querySelectorAll<HTMLElement>('.views,.only').forEach(e => (e.hidden = false));
-    plan = createPlanner(stage, { still, onLabels: labels }); const c = stage.querySelector('canvas')!; c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Your pool in 3D. Drag to turn it, or use the view buttons.'); plan.update(d); text(); field('shape')[0].form.querySelector('input:checked').focus({ preventScroll: true });
-    (window as any).planner = plan; garden.hidden = false; import('../scripts/planner-ar.js'); // fetched now so the camera can open straight from the tap
+    plan = createPlanner(stage, { still, onLabels: labels, onMove: (x: number, z: number) => { d.spot = 'free'; d.tx = x; d.tz = z; moved = true; redraw(); show(); } }); const c = stage.querySelector('canvas')!; c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Your design in 3D. Drag to turn it, or use the view buttons.'); redraw(); panel.querySelector<HTMLElement>('input:checked')!.focus({ preventScroll: true });
+    (window as any).planner = plan; ar = await import('../scripts/planner-ar.js'); how = await ar.canDo(); garden.hidden = how === 'iphone'; apple.hidden = how !== 'iphone'; ready(); // known now so the camera can open straight from the tap
   } catch (e) { console.error(e); root.classList.remove('on'); panel.hidden = true; document.querySelectorAll<HTMLElement>('.views,.only').forEach(x => (x.hidden = true)); stage.querySelector('canvas')?.remove(); begin.hidden = true; msg.textContent = 'This device can’t show the 3D planner. You can still book a visit and we’ll talk it through.'; }
 });
 // See it in your garden: phones open the camera, computers show a code that opens the same design on a phone
+// iPhone: Safari only opens its viewer from a tap on a real link, so the file is made as soon as the design settles and the link is ready before it's tapped.
+let ar: any, how = '', moved = false, making = 0, file = ''; const apple = $<HTMLAnchorElement>('#apple'), copy = $<HTMLButtonElement>('#copy');
+function ready() {
+  if (how !== 'iphone') return; clearTimeout(making); const label = apple.querySelector('span')!; apple.removeAttribute('href'); apple.setAttribute('aria-disabled', 'true'); label.textContent = 'Getting it ready…';
+  making = window.setTimeout(async () => { const code = pack(d); try { const blob = await ar.iphone(plan); if (code !== pack(d)) return; if (file) URL.revokeObjectURL(file); file = URL.createObjectURL(blob); apple.href = file + '#allowsContentScaling=0'; apple.download = 'hydrocare-design.usdz'; apple.removeAttribute('aria-disabled'); label.textContent = 'See it in your garden'; } catch (e) { console.error(e); apple.hidden = true; garden.hidden = false; how = 'failed'; } }, 900);
+}
+copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); copy.textContent = 'Copied. Now paste it into Safari'; } catch { copy.hidden = true; } });
 const garden = $<HTMLButtonElement>('#garden'), scan = $<HTMLDialogElement>('#scan'), tell = (t: string) => { $('#scanmsg').textContent = t; scan.showModal(); }; $('#shut').addEventListener('click', () => scan.close());
 garden.addEventListener('click', async () => {
-  garden.disabled = true; const label = garden.textContent; $('#qr').textContent = '';
+  garden.disabled = true; $('#qr').textContent = ''; copy.hidden = true;
   try {
-    const ar = await import('../scripts/planner-ar.js'), how = await ar.canDo();
     if (how === 'android') await ar.android(plan, $('#cam'));
-    else if (how === 'iphone') { garden.textContent = 'Getting it ready…'; ar.openIphone(await ar.iphone(plan)); }
-    else if (matchMedia('(pointer:coarse)').matches) tell('This phone or tablet can’t show it through the camera. On an iPhone or iPad, open this page in Safari. On Android, open it in Chrome.');
-    else { const qr = (await import('qrcode-generator')).default(0, 'M'), u = new URL(location.href); u.search = '?garden=1'; qr.addData(u.href); qr.make(); $('#qr').innerHTML = qr.createSvgTag({ scalable: true, margin: 0 }); tell('Scan this with your phone’s camera. It opens this design, ready to stand on your lawn at its real size.'); }
+    else if (how === 'notsafari') { copy.hidden = false; copy.textContent = 'Copy the link'; tell('On an iPhone or iPad this only works in Safari. Copy the link, open Safari and paste it in. Your design comes with it.'); }
+    else if (how === 'failed') tell('This phone couldn’t get the design ready. Try a smaller design, or close other pages and reload this one.');
+    else if (matchMedia('(pointer:coarse)').matches) tell('This phone or tablet can’t show it through the camera. On Android, open this page in Chrome. If that doesn’t work, the phone may not have the camera features it needs.');
+    else { const qr = (await import('qrcode-generator')).default(0, 'M'), u = new URL(location.href); u.search = '?garden=1'; qr.addData(u.href); qr.make(); $('#qr').innerHTML = qr.createSvgTag({ scalable: true, margin: 0 }); tell('Scan this with your phone’s camera. It opens this design, ready to stand on your lawn at its real size. On an iPhone, open it in Safari.'); }
   } catch (e) { console.error(e); tell('The camera view didn’t open. Check that this page is allowed to use the camera, then try again.'); }
-  garden.disabled = false; garden.textContent = label;
+  garden.disabled = false;
 });
 if (new URLSearchParams(location.search).has('garden')) begin.click();
 let wait = 0; panel.addEventListener('submit', e => e.preventDefault());
-panel.addEventListener('input', () => { const f = new FormData(panel); d = { ...d, shape: f.get('shape'), finish: f.get('finish'), paving: f.get('paving'), length: +f.get('length')!, width: +f.get('width')!, depth: +f.get('depth')! }; extras.forEach(([k]) => (d[k as string] = f.has(k as string))); if (!wait) wait = requestAnimationFrame(() => { wait = 0; plan.update(d); text(); }); });
+panel.addEventListener('input', () => { const f = new FormData(panel); for (const k of Object.keys(choices)) if (f.has(k)) d[k] = f.get(k); for (const k of ranges) d[k] = +f.get(k)!; ticks.forEach(k => (d[k] = f.has(k))); tidy(d); if (!wait) wait = requestAnimationFrame(() => { wait = 0; redraw(); }); });
+panel.querySelectorAll<HTMLElement>('[data-ready]').forEach(b => b.addEventListener('click', () => { Object.assign(d, (b.dataset.ready === 'pool' ? poolSizes : tubs)[+b.dataset.i!][1]); tidy(d); redraw(); show(); }));
 document.querySelectorAll<HTMLButtonElement>('.views button').forEach(b => b.addEventListener('click', () => { if (b.dataset.view) return plan.view(b.dataset.view); document.querySelectorAll<HTMLElement>('[data-night]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); plan.setNight(b.dataset.night === '1'); }));
 </script>

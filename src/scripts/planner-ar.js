@@ -3,7 +3,9 @@
 import { Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, RingGeometry, CanvasTexture, SRGBColorSpace, OrthographicCamera, Vector3, Quaternion, Euler } from 'three';
 
 export const canDo = async () => {
-  if (document.createElement('a').relList?.supports?.('ar')) return 'iphone';
+  const apple = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // Only Safari opens a design made on the phone. Other iPhone browsers, and pages opened inside another app, do nothing when tapped.
+  if (apple) return /Version\/[\d.]+.*Safari/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|OPT\/|OPiOS|DuckDuckGo|GSA|YaBrowser/.test(navigator.userAgent) && document.createElement('a').relList?.supports?.('ar') ? 'iphone' : 'notsafari';
   try { if (await navigator.xr?.isSessionSupported('immersive-ar')) return 'android'; } catch { /* no camera view */ }
   return '';
 };
@@ -25,7 +27,7 @@ export async function android(plan, ui) {
   for (const b of [again, done]) b.addEventListener('beforexrselect', stop);
   ui.addEventListener('pointerdown', down); ui.addEventListener('pointermove', move); ui.addEventListener('pointerup', up); again.addEventListener('click', search); done.addEventListener('click', end); session.addEventListener('select', place); search();
   renderer.setAnimationLoop((now, frame) => {
-    if (frame && !spot) { const p = frame.getHitTestResults(source)[0]?.getPose(base), v = frame.getViewerPose(base); if (p && v) { hit = new Vector3().copy(p.transform.position); eye = new Vector3().copy(v.transform.position); if (!ring.visible) say('Tap to put the edge of your pool here.'); ring.visible = true; ring.position.copy(hit); } }
+    if (frame && !spot) { const p = frame.getHitTestResults(source)[0]?.getPose(base), v = frame.getViewerPose(base); if (p && v) { hit = new Vector3().copy(p.transform.position); eye = new Vector3().copy(v.transform.position); if (!ring.visible) say('Tap to put the near edge here.'); ring.visible = true; ring.position.copy(hit); } }
     plan.tick(now); renderer.render(scene, renderer.xr.getCamera());
   });
   session.addEventListener('end', () => {
@@ -36,7 +38,8 @@ export async function android(plan, ui) {
 
 // Apple's viewer can't show anything below the ground, so the water is a picture of the pool taken from straight above, set level with the paving.
 export function iphoneModel(plan) {
-  const { renderer, scene } = plan.parts, { deck, coping, water, box: b, stand } = plan.flat(), out = new Group(), W = b.x1 - b.x0, H = b.y1 - b.y0, px = 1024 / Math.max(W, H), w = Math.round(W * px), h = Math.round(H * px);
+  const { renderer, scene } = plan.parts, { deck, coping, water, box: b, stand } = plan.flat(), out = new Group(); if (!b) { out.add(stand); return out; } // a hot tub alone needs no picture
+  const W = b.x1 - b.x0, H = b.y1 - b.y0, px = 1024 / Math.max(W, H), w = Math.round(W * px), h = Math.round(H * px);
   const cam = new OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, .1, 60), pic = document.createElement('canvas'); pic.width = w; pic.height = h;
   cam.up.set(0, 0, -1); cam.position.set((b.x0 + b.x1) / 2, 30, -(b.y0 + b.y1) / 2); cam.lookAt(cam.position.x, 0, cam.position.z);
   const back = plan.snap(w, h); renderer.render(scene, cam); const g = pic.getContext('2d'); g.drawImage(renderer.domElement, 0, 0, w, h); g.globalCompositeOperation = 'multiply'; g.fillStyle = '#8fb9c8'; g.fillRect(0, 0, w, h); back(); // the phone lights it a second time, so start darker
@@ -47,7 +50,5 @@ export function iphoneModel(plan) {
 }
 export async function iphone(plan) {
   const { USDZExporter } = await import('three/addons/exporters/USDZExporter.js'), model = iphoneModel(plan); model.updateMatrixWorld(true);
-  const file = await new USDZExporter().parseAsync(model, { quickLookCompatible: true, maxTextureSize: 1024 });
-  return URL.createObjectURL(new Blob([file], { type: 'model/vnd.usdz+zip' }));
+  return new Blob([await new USDZExporter().parseAsync(model, { quickLookCompatible: true, maxTextureSize: 1024 })], { type: 'model/vnd.usdz+zip' });
 }
-export const openIphone = url => { const a = document.createElement('a'); a.rel = 'ar'; a.href = url + '#allowsContentScaling=0'; a.download = 'your-pool.usdz'; a.append(document.createElement('img')); a.click(); };

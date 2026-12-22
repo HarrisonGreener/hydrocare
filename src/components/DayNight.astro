@@ -15,13 +15,13 @@
 </section>
 <style>
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden;padding:130px 0 clamp(40px,6.5vh,84px)}
-.hero .wrap{width:100%;margin-block:0}.hero .wrap{text-align:center}.hero h1{font-size:clamp(44px,min(6.7vw,13vh),128px);font-weight:800;line-height:1;letter-spacing:-.04em}.hero h1 span{display:block}
+.hero .wrap{width:100%;margin-block:0}.hero .wrap{text-align:center}.hero h1{font-size:clamp(44px,min(6.7vw,13vh),128px);font-weight:800;line-height:1;letter-spacing:-.04em}.hero h1 span{display:block;color:var(--sun)}
 .intro{margin:clamp(18px,1.7vw,30px) auto 0;font-size:clamp(18px,1.45vw,25px);line-height:1.5;font-weight:600;max-width:48em;text-wrap:balance}.hero .btns{margin-top:clamp(26px,2.3vw,40px);justify-content:center}
 .scene{position:absolute;inset:0;z-index:-1}.scene img,.dusk{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 50%}
 .scene::after{content:"";transition:opacity 10s ease-in-out;position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,26,31,.94),rgba(10,26,31,.62) 34%,rgba(10,26,31,0) 66%),linear-gradient(180deg,rgba(15,34,40,.6),rgba(15,34,40,0) 20%)}
 .dark{filter:brightness(.62) saturate(.7);transition:opacity 10s cubic-bezier(.45,.05,.55,.95)}.lit{transition:opacity 5s ease-in-out 7.5s}
 .dusk{background:linear-gradient(180deg,#24465c 0,#d97b46 48%,#5c3a34 100%);mix-blend-mode:multiply;opacity:0}
-.hero.day .scene::after{opacity:.74}
+.hero.day .scene::after{opacity:.94}
 .hero.day .dark,.hero.day .lit{opacity:0}.hero.go .dusk{animation:dusk 11s ease-in-out}
 @keyframes dusk{50%{opacity:.55}}
 @media(min-width:1000px){.scene img,.dusk{object-position:50% 30%}}

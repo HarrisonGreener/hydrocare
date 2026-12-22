@@ -131,3 +131,6 @@ address{text-wrap:balance;text-wrap:pretty}
 summary,.chip,small,legend,label b,label span,figcaption{text-wrap:balance}
 @media(max-width:560px){.phero .btns .btn{flex:1 1 auto;text-align:center;justify-content:center}.copy .gallery{grid-template-columns:1fr 1fr;gap:8px}}
 @media(max-width:560px){.copy .gallery>:last-child:nth-child(odd){grid-column:1/-1}}
+.foot .details{display:grid;grid-template-columns:repeat(3,minmax(0,260px));justify-content:center;gap:28px clamp(32px,6vw,96px);margin-top:40px}.foot .details p{margin:0}.foot .details b{margin-bottom:8px}
+@media(max-width:860px){.foot .details{grid-template-columns:minmax(0,1fr);gap:26px;margin-top:32px}}
+.foot .details .hr{display:block}.foot .details .hr+.hr{margin-top:10px}.foot .details .hr span{display:block}

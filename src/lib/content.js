@@ -11,7 +11,7 @@ export function tidy(h) {
     .replace(/<h2>(<strong>)?Client testimonials(<\/strong>)?<\/h2>\s*(<p>We take pride[^<]*<\/p>)?/g, '')
     .replace(/(<h[23][^>]*>)\s*<strong>(.*?)<\/strong>\s*(<\/h[23]>)/g, '$1$2$3')
     .replace(/<h([23])[^>]*>[^<]*<\/h\1>\s*(?=<h2|$)/g, '')
-    .replace(/href="tel:[^"]*"/g, 'href="tel:+441444236578"').replace(/£60k—£200,000k/g, '£60k to £200k').replace(/£20k—£60k/g, '£20k to £60k').replace(/TN22 3QB/g, 'TN22 3FB').replace(/Sheffield Park Business Park/g, 'Sheffield Park Business Estate').replace(/<div class="col">\s*<\/div>/g, '').trim();
+    .replace(/href="tel:[^"]*"/g, 'href="tel:+441444236578"').replace(/£60k—£200,000k/g, '£60k to £200k').replace(/£20k—£60k/g, '£20k to £60k').replace(/TN22 3QB/g, 'TN22 3FB').replace(/Sheffield Park Business Park/g, 'Sheffield Park Business Estate').replace(/<div class="col">\s*<\/div>/g, '').replace(/(?<!<div class="col">\s*|alt="Before"[^>]*>\s*)(<img [^>]*alt="(Before|After)"[^>]*>)/g, (m, i, l) => `<div class="ba one"><figure class="${l.toLowerCase()}"><figcaption>${l}</figcaption>${i}</figure></div>`).trim();
 }
 export const plain = h => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 export const date = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });

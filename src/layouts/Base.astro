@@ -3,6 +3,7 @@ import '../styles/site.css';
 import site from '../data/site.json'; import nav from '../data/nav.json';
 const { title, desc = '', img = '/hero/night.webp', schema = [], solid = false, noindex = false } = Astro.props;
 const path = Astro.url.pathname; const canon = new URL(path, Astro.site).href;
+const here = n => path !== '/' && (path === n.href || (n.groups || []).some(g => g.links.some(l => l[1] === path)) || path.startsWith(n.href) || (n.href === '/our-shop/' && path.startsWith('/product/')));
 const abs = u => new URL(u, Astro.site).href;
 const biz = { '@type': 'LocalBusiness', '@id': abs('/#business'), name: site.name, url: abs('/'), telephone: site.phone, email: site.email, image: abs('/hero/night.webp'), logo: abs('/logo/hydrocare-logo-colour.svg'),
   address: { '@type': 'PostalAddress', streetAddress: 'Unit 12 Sheffield Park Business Estate, East Grinstead Road', addressLocality: 'Uckfield', addressRegion: 'East Sussex', postalCode: 'TN22 3FB', addressCountry: 'GB' },
@@ -25,12 +26,13 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [biz, ..
 <header class="top"><div class="wrap">
   <a class="logo" href="/" aria-label="Hydrocare home"><img src="/logo/hydrocare-horizontal-white.svg" alt="Hydrocare Leisure ltd" width="190" height="60"></a>
   <nav class="main" id="menu" aria-label="Main">
-    {nav.map(n => <div class={n.groups ? 'drop' : ''}><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>
-      {n.groups && <div class="mega"><div class="wrap">{n.groups.map(g => <div><b>{g.title}</b><ul class={g.links.length > 6 ? 'two' : ''}>{g.links.map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul></div>)}</div></div>}</div>)}
+    <button class="msearch" type="button" data-find><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Search</button>
+    {nav.map(n => <div class={n.groups ? 'drop' : ''}><div class="hd"><a href={n.href} class={here(n) ? 'here' : ''} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>{n.groups && <button class="exp" type="button" aria-expanded="false" aria-label={`More under ${n.label}`}><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>}</div>
+      {n.groups && <div class="mega"><div class="wrap"><a class="pic" href={n.href} tabindex="-1"><img src={n.img} alt="" loading="lazy" width="300" height="200"><span>{n.all}</span></a><div class="cols">{n.groups.map(g => <div><b>{g.title}</b><ul class={g.links.length > 5 ? 'two' : ''}>{g.links.map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul></div>)}</div></div></div>}</div>)}
   </nav>
-  <button class="bag" type="button" data-open-basket aria-label="Open basket"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Zm4 0V6a4 4 0 0 1 8 0v2"/></svg><span data-count></span></button>
+  <div class="icons"><button class="ico" type="button" data-find aria-label="Search"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button><button class="ico bag" type="button" data-open-basket aria-label="Open basket"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Zm4 0V6a4 4 0 0 1 8 0v2"/></svg><span data-count></span></button></div>
   <a class="btn" href="/book-a-visit/">Book a visit</a>
-  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="26" height="26" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 8h20M3 18h20"/></svg></button>
+  <button class="ico burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="26" height="26" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 8h20"/><path d="M3 18h20"/></svg></button>
 </div></header>
 <main id="main"><slot /></main>
 <footer class="foot"><div class="wrap">
@@ -43,6 +45,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [biz, ..
   <div class="small"><span>© {new Date().getFullYear()} {site.name}</span><span>Company {site.company}</span><span>VAT {site.vat}</span><a href="/privacy-policy/">Privacy</a><a href="/cookie-policy-uk/">Cookies</a><a href="/terms-and-conditions/">Terms</a><a href="/environmental-policy/">Environment</a><a href="/criminal-records-check-policy/">Criminal records checks</a><a href="/screening-policy/">Screening</a></div>
 </div></footer><div class="hz"></div>
 <dialog class="drawer" aria-label="Basket"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:34px">Basket</h2><button class="chip" type="button" data-close>Close</button></div><div data-lines style="flex:1;overflow:auto;margin-top:12px"></div><div data-foot><div class="total"><span>Total</span><span data-total></span></div><div class="btns" style="margin-top:14px"><a class="btn" style="flex:1" href="/checkout/">Check out</a><a class="btn ghost" href="/basket/">View basket</a></div></div></dialog>
+<dialog class="find" aria-label="Search the site"><div class="wrap"><form role="search"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input type="search" placeholder="Search Hydrocare" aria-label="Search the site" autocomplete="off"><button class="chip" type="button" data-shut>Close</button></form><p class="say" role="status"></p><div class="res"></div></div></dialog>
 <dialog class="lb" aria-label="Photo"><img alt=""></dialog>
 <script>import '../scripts/site.js';</script>
 </body></html>

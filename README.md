@@ -10,3 +10,5 @@ Static site built with Astro. `npm install`, then `npm run dev` to work on it or
 - Check links and old addresses after a build: `node tools/check.mjs <list of old URLs>`
 
 Before launch: set `preview` to `false` in `site.json` (this lifts the block on search engines), connect the booking form and card payments, and have an engineer read the help guides.
+
+Preview site: https://harrisongreener.github.io/hydrocare/ is the `gh-pages` branch. To update it, run `npm run build`, then `node tools/pages.mjs`, and push the `preview/` folder to that branch.

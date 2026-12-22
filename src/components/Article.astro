@@ -1,6 +1,6 @@
 ---
-import Base from '../layouts/Base.astro'; import Cta from '../components/Cta.astro'; import { tidy, pic, date, plain } from '../lib/content.js';
-const { p, base, section, more } = Astro.props; const url = new URL(`${base}${p.slug}/`, Astro.site).href; const html = tidy(p.html);
+import { swapPhotos } from '../data/before-after.js'; import Base from '../layouts/Base.astro'; import Cta from '../components/Cta.astro'; import { tidy, pic, date, plain } from '../lib/content.js';
+const { p, base, section, more } = Astro.props; const url = new URL(`${base}${p.slug}/`, Astro.site).href; const html = swapPhotos(tidy(p.html));
 const mins = Math.max(1, Math.round(plain(html).split(' ').length / 220));
 const schema = [{ '@type': 'BlogPosting', headline: p.h1, description: p.desc, image: new URL(pic(p.img), Astro.site).href, datePublished: p.date || undefined, dateModified: p.mod || undefined, mainEntityOfPage: url, author: { '@id': new URL('/#business', Astro.site).href }, publisher: { '@id': new URL('/#business', Astro.site).href } }];
 ---

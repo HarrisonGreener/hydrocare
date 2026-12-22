@@ -13,29 +13,24 @@
     <p class="lede">Design, construction, renovation, servicing and supplies across Sussex, Surrey and Kent.</p>
     <div class="btns"><a class="btn" href="/book-a-visit/">Book a visit</a><a class="btn ghost" href="/our-shop/">Visit the shop</a></div>
   </div>
-  <button class="toggle" type="button"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="currentColor"/></svg><span>See it by night</span></button>
 </section>
 <style>
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;isolation:isolate;overflow:hidden;padding:120px 0 110px}
 .hero .wrap{width:100%}.hero h1{font-size:clamp(44px,6.1vw,104px)}.hero .lede{color:#fff;margin-top:28px;max-width:30em}
 .scene{position:absolute;inset:0;z-index:-1}.scene img,.dusk{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 50%}
-.scene::after{content:"";transition:opacity 3s;position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,26,31,.86),rgba(10,26,31,.52) 45%,rgba(10,26,31,0) 78%),linear-gradient(0deg,rgba(15,34,40,.9),rgba(15,34,40,0) 32%),linear-gradient(180deg,rgba(15,34,40,.6),rgba(15,34,40,0) 20%)}
-.dark{filter:brightness(.62) saturate(.7);transition:opacity 3.4s ease-in-out .3s}.lit{transition:opacity 1.6s ease-out 2.9s}
+.scene::after{content:"";transition:opacity 5s;position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,26,31,.86),rgba(10,26,31,.52) 45%,rgba(10,26,31,0) 78%),linear-gradient(0deg,rgba(15,34,40,.9),rgba(15,34,40,0) 32%),linear-gradient(180deg,rgba(15,34,40,.6),rgba(15,34,40,0) 20%)}
+.dark{filter:brightness(.62) saturate(.7);transition:opacity 4.6s ease-in-out .2s}.lit{transition:opacity 2.6s ease-in-out 3.6s}
 .dusk{background:linear-gradient(180deg,#24465c 0,#d97b46 48%,#5c3a34 100%);mix-blend-mode:multiply;opacity:0}
 .hero.day .scene::after{opacity:.74}
-.hero.day .dark,.hero.day .lit{opacity:0}.hero.go .dusk{animation:dusk 3.8s ease-in-out}
-.hero.day.back .dark{transition:opacity 2.2s ease-in-out .4s}.hero.day.back .lit{transition:opacity .7s}
+.hero.day .dark,.hero.day .lit{opacity:0}.hero.go .dusk{animation:dusk 5.2s ease-in-out}
 @keyframes dusk{45%{opacity:.85}}
-.toggle{position:absolute;right:var(--pad);bottom:36px;display:flex;align-items:center;gap:10px;background:rgba(15,34,40,.7);border:1.5px solid rgba(255,255,255,.4);border-radius:99px;padding:11px 18px;font-weight:700;font-size:15px;cursor:pointer}.toggle svg{color:var(--sun)}.toggle:hover{background:var(--night)}
 @media(min-width:1000px){.scene img{transform:scale(1.2);transform-origin:6% 72%}}
-@media(max-width:700px){.toggle{left:var(--pad);right:auto;bottom:28px}.scene::after{background:linear-gradient(0deg,rgba(10,26,31,.88),rgba(10,26,31,.45) 70%,rgba(10,26,31,.55))}}
+@media(max-width:700px){.scene::after{background:linear-gradient(0deg,rgba(10,26,31,.88),rgba(10,26,31,.45) 70%,rgba(10,26,31,.55))}}
+@media(prefers-reduced-motion:reduce){.hero .scene .dark,.hero .scene .lit{transition:opacity 3s ease!important}}
 </style>
 <script>
-const h = document.querySelector<HTMLElement>('[data-hero]')!, b = h.querySelector('.toggle')!, t = b.querySelector('span')!, day = h.querySelector<HTMLImageElement>('.day')!, night = h.querySelector<HTMLImageElement>('.dark')!;
-const label = () => (t.textContent = h.classList.contains('day') ? 'See it by night' : 'See it by day');
-const toNight = () => { h.classList.remove('day', 'back'); h.classList.add('go'); label(); };
-const toDay = () => { h.classList.remove('go'); h.classList.add('day', 'back'); label(); };
-b.addEventListener('click', () => (h.classList.contains('day') ? toNight() : toDay()));
-if (matchMedia("(prefers-reduced-motion:reduce)").matches) { h.classList.remove("day"); label(); }
-else Promise.all([day.decode(), night.decode()]).catch(() => {}).then(() => setTimeout(() => h.classList.contains("day") && !h.classList.contains("back") && toNight(), 1500));
+// Plays once by itself on every visit. It is only a fade, so it also runs for people who have asked for less motion.
+const h = document.querySelector<HTMLElement>('[data-hero]')!;
+const frames = [...h.querySelectorAll<HTMLImageElement>('.scene img')].map(i => i.decode().catch(() => {}));
+Promise.race([Promise.all(frames), new Promise(r => setTimeout(r, 4000))]).then(() => setTimeout(() => { h.classList.remove('day'); h.classList.add('go'); }, 1600));
 </script>

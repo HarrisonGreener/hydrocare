@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro'; import Cta from '../components/Cta.astro'; import Reviews from '../components/Reviews.astro';
-import pages from '../data/pages.json'; import { tidy, pic, plain } from '../lib/content.js'; import site from '../data/site.json'; import areas from '../data/areas.js'; import Area from '../components/Area.astro';
+import pages from '../data/pages.json'; import { tidy, pic, plain } from '../lib/content.js'; import site from '../data/site.json'; import areas from '../data/areas.js'; import { swapPhotos } from '../data/before-after.js'; import Area from '../components/Area.astro';
 export function getStaticPaths() { const own = new Set(areas.map(a => a.slug)); return [...areas.map(a => ({ params: { slug: a.slug }, props: { a } })), ...Object.values(pages).filter(p => !own.has(p.slug) && !['home', 'our-shop', 'contact-hydrocare', 'lifestyle'].includes(p.slug)).map(p => ({ params: { slug: p.slug }, props: { p } }))]; }
 const { a, p = { slug: 'area', sections: [], h1: '' } } = Astro.props;
 const legal = /policy|terms/.test(p.slug); const area = /(brighton|grinstead|haywards|horsham|lewes|gatwick|kent|surrey|east-sussex|west-sussex)/.test(p.slug); const service = area || /^(pool-|swimming-pool|swimming-pools|indoor|winter|year-round|hot-tub$)/.test(p.slug) && !/safety/.test(p.slug);
-const secs = p.sections.map(s => ({ ...s, html: tidy(s.html) })).filter(s => plain(s.html).length > 30 || /<img/.test(s.html));
+const secs = p.sections.map(s => ({ ...s, html: swapPhotos(tidy(s.html)) })).filter(s => plain(s.html).length > 30 || /<img/.test(s.html));
 const lead = secs[0]?.html.match(/^\s*<p>([\s\S]*?)<\/p>/); let intro = '';
 if (lead && !legal && lead[1].length < 420) { intro = plain(lead[1]); secs[0] = { ...secs[0], html: secs[0].html.replace(lead[0], '') }; if (plain(secs[0].html).length < 10 && !/<img/.test(secs[0].html)) secs.shift(); }
 const parent = /safety/.test(p.slug) ? ['Advice', '/news/'] : p.slug === 'hot-tub' ? null : /maintenance|winter|servicing/.test(p.slug) ? ['Servicing', '/pool-servicing-and-maintenance/'] : service && p.slug !== 'swimming-pools' ? ['Pools', '/swimming-pools/'] : null;

@@ -1,0 +1,20 @@
+---
+// Cookie choice, built to the ICO's April 2026 guidance: nothing optional loads until someone says yes, both answers look the same,
+// and "Cookie settings" in the footer reopens it. To switch on visitor counting, add the Google Analytics ID as "analytics" in site.json and name it in the cookie policy.
+import site from '../data/site.json';
+---
+<section class="ck" aria-labelledby="ck-t" data-ga={site.analytics || ''} hidden><h2 id="ck-t" tabindex="-1">Your cookie choice</h2>
+<p>We store your basket and this choice so the site works. We’d also like to count visits, to see which pages help people. That stays off unless you say yes.</p>
+<div class="two"><button type="button" data-ck="yes">Accept</button><button type="button" data-ck="no">Reject</button></div><p class="now" role="status"></p><a href="/cookie-policy-uk/">Read the cookie policy</a></section>
+<style>.ck{position:fixed;z-index:60;left:24px;bottom:24px;width:min(430px,calc(100vw - 32px));padding:28px;background:var(--stone);color:var(--night);border-radius:3px;box-shadow:0 18px 60px rgba(7,19,23,.45);transition:opacity .6s var(--ease)}.ck[hidden]{display:none}.ck h2{font-size:25px;letter-spacing:-.02em;outline:0}.ck p{margin:10px 0 0;font-size:16px;line-height:1.5;color:var(--slate)}.ck .now:empty{display:none}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 14px}.two button{min-height:52px;border:1px solid var(--night);border-radius:2px;background:var(--night);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:background .4s var(--ease)}.two button:hover{background:#1e4450}.ck button:focus-visible,.ck a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}.ck a{font-size:16px;font-weight:600;color:var(--night)}
+@media(max-width:560px){.ck{left:16px;bottom:16px;padding:20px}.ck h2{font-size:22px}.ck p{font-size:15px}.two{margin:14px 0 10px}.two button{min-height:48px}}</style>
+<script>
+const KEY = 'hydrocare-cookies', DAYS = 90, box = document.querySelector<HTMLElement>('.ck')!, now = box.querySelector('.now')!, id = box.dataset.ga;
+const get = () => { try { const v = JSON.parse(localStorage.getItem(KEY)!); return v && v.until > Date.now() ? v.choice : null; } catch { return null; } };
+let loaded = false, from: HTMLElement | null = null;
+const count = () => { if (!id || loaded) return; loaded = true; const w = window as any; w.dataLayer = w.dataLayer || []; w.gtag = function () { w.dataLayer.push(arguments); }; w.gtag('js', new Date()); w.gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false }); const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.append(s); };
+const clear = () => document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => n.startsWith('_ga')).forEach(n => { const h = location.hostname.split('.'); for (let i = 0; i < h.length; i++) document.cookie = `${n}=;path=/;max-age=0;domain=${h.slice(i).join('.')}`; document.cookie = `${n}=;path=/;max-age=0`; });
+const c = get(); if (c === 'yes') count(); else { clear(); if (!c) box.hidden = false; }
+box.querySelectorAll<HTMLElement>('[data-ck]').forEach(b => b.addEventListener('click', () => { const v = b.dataset.ck; try { localStorage.setItem(KEY, JSON.stringify({ choice: v, until: Date.now() + DAYS * 864e5 })); } catch {} box.hidden = true; from?.focus(); if (v === 'yes') count(); else { clear(); if (loaded) location.reload(); } }));
+document.querySelectorAll<HTMLElement>('[data-cookies]').forEach(b => b.addEventListener('click', () => { from = b; const v = get(); now.textContent = v ? `At the moment you’ve ${v === 'yes' ? 'accepted' : 'rejected'} visit counting.` : ''; box.hidden = false; box.querySelector<HTMLElement>('h2')!.focus(); }));
+</script>

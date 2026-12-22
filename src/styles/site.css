@@ -85,3 +85,4 @@ details{border-bottom:1px solid var(--line);max-width:900px}.light details{borde
 .copy .ba.one{display:block;max-width:820px;margin-block:1.8em}
 .foot .soc a{display:inline-flex;align-items:center;gap:12px}.soc svg{width:20px;height:20px;flex:none}
 .foot .by{margin-left:auto}@media(max-width:700px){.foot .by{margin-left:0}}
+.foot .small button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;transition:color .4s var(--ease)}.foot .small button:hover{color:var(--sun)}

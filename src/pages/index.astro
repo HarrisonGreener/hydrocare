@@ -30,6 +30,12 @@ const top = ['zodiac-freerider-rf-5400iq-swimming-pool-robot-cleaner', 'heat-pum
   <div class="headrow rise"><h2>Recent <em>work</em></h2><a class="btn ghost" href="/portfolio/">All projects</a></div>
   <div class="work">{pick.map((p, i) => <a class="rise" href={`/portfolio/${p.slug}/`}><img src={pic(p.img)} alt="" loading="lazy"><div><h3>{projectName(p)[0]}</h3><span>{projectName(p)[1]}</span></div></a>)}</div>
 </div></section>
+<section class="sec" id="running-costs"><div class="wrap two save">
+  <img class="rise tall" src="/img/2023-06-after-rotherlea.webp" alt="A pool in Rotherfield with its cover closed" loading="lazy">
+  <div class="rise"><h2>Lower bills,<br><em>less waste.</em></h2><p class="lede" style="margin-top:28px">Heating is usually the biggest cost of running a pool. We help you keep the heat in, use less power and look after what you already have.</p>
+    <ul>{[['Keep the heat in', '/pool-covers/', 'A cover is one of the best ways to save money and reduce a pool’s impact on the environment.'], ['Use less power', '/news/which-swimming-pool-heating-system-should-i-choose/', 'We can put a timer on your pump, and fit a heat pump where it suits your pool.'], ['Repair before replacing', '/pool-servicing-and-maintenance/', 'Where possible we repair covers and other parts instead of replacing them.']].map(([t, h, d]) => <li><a href={h}><h3>{t}</h3></a><p>{d}</p></li>)}</ul>
+    <div class="btns"><a class="btn ghost" href="/news/energy-saving-tips-to-reduce-swimming-pool-running-costs/">Energy saving tips</a><a class="btn ghost" href="/environmental-policy/">Environmental policy</a></div></div>
+</div></section>
 <section class="sec light"><div class="wrap">
   <div class="headrow rise"><h2>From the <em>shop</em></h2><a class="btn ghost" href="/our-shop/">Go to the shop</a></div>
   <div class="pgrid">{top.map(p => <Product p={p} />)}</div>
@@ -44,6 +50,7 @@ const top = ['zodiac-freerider-rf-5400iq-swimming-pool-robot-cleaner', 'heat-pum
 <style>.advice{padding-block:clamp(56px,5.5vw,88px)}.advice .card .ph{aspect-ratio:16/10}.advice .card h3{font-size:20px;margin:16px 0 4px}
 .need{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,90px);margin-top:56px;align-items:start}.list a{display:block;text-decoration:none;padding:20px 0;border-top:1px solid rgba(15,34,40,.16)}.list h3{font-size:clamp(30px,3.4vw,50px);font-weight:900;letter-spacing:-.04em;line-height:1.05;transition:color .6s var(--ease)}.list p{margin:6px 0 0;color:var(--slate)}.list a:hover h3,.list a.on h3{color:var(--deepwater)}
 .shots{position:sticky;top:120px;aspect-ratio:4/5;border-radius:3px;overflow:hidden;background:#fff}.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s var(--ease)}.shots .fit{object-fit:contain;padding:12%}.shots .on{opacity:1}
+.save ul{list-style:none;margin:36px 0 0;padding:0}.save li{border-top:1px solid rgba(255,255,255,.18);padding:20px 0}.save li a{text-decoration:none}.save h3{font-size:25px;transition:color .6s var(--ease)}.save li a:hover h3{color:var(--sun)}.save li p{margin:6px 0 0;color:var(--mist)}
 .two{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,110px);align-items:center}.tall{border-radius:3px;aspect-ratio:5/6;object-fit:cover;width:100%}
 .headrow{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
 .work{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:300px 300px;gap:20px}.work a{position:relative;border-radius:3px;overflow:hidden;text-decoration:none}.work a:first-child{grid-row:1/3}.work img{width:100%;height:100%;object-fit:cover;transition:opacity .8s var(--ease)}.work a:hover img{opacity:.84}.work a div{position:absolute;inset:auto 0 0;padding:90px 28px 24px;background:linear-gradient(0deg,rgba(15,34,40,.92),transparent)}.work a:first-child h3{font-size:clamp(28px,3vw,44px);font-weight:900}.work span{color:#dfe7e9;font-size:16px;font-weight:600}

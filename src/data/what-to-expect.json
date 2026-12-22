@@ -1,0 +1,13 @@
+{
+ "note": "PLACEHOLDER TIMINGS. The order of the stages comes from Hydrocare's own pool construction page and the build time from its own guide. Every other 'when' is made up until Hydrocare confirms it.",
+ "steps": [
+  { "when": "Day 1", "title": "You get in touch", "text": "Call us or book a visit online. We’ll ring back to talk it through and agree a time.", "get": "A date for your first visit" },
+  { "when": "Week 1", "title": "We meet at your home", "text": "You talk to a designer about size, shape, style and how you’ll use the pool. It helps to know who’ll be swimming and whether you’d like to swim all year.", "get": "A clear idea of what suits your garden" },
+  { "when": "Week 2", "title": "We survey the garden", "text": "We measure up, check the ground and look at how diggers will get in, so problems show up early.", "get": "Measurements we can design from" },
+  { "when": "Weeks 3 to 4", "title": "You see it in 3D", "text": "We send you a 3D design of the pool in your garden, with a detailed quote for the covers, heating and finishes.", "get": "A 3D design and a quote", "img": "/img/granary-design.webp", "alt": "3D design of a dark-tiled pool with stone paving and a lawn" },
+  { "when": "Weeks 5 to 6", "title": "You ask for changes", "text": "We visit again to go through it with you. Move the steps, change the tiles, add decking or planting. Nothing gets built until you’re happy.", "get": "A final design and price" },
+  { "when": "2 to 3 months", "title": "We build it", "text": "We dig, lay the base, build the walls and fit the pipework. Then come the tiles or liner, the lighting and the heating.", "get": "One team from start to finish", "img": "/img/2021-09-7-new-pool-heatform-panels-mainly-fixed.webp", "alt": "Hydrocare’s team fixing the wall panels of a new pool" },
+  { "when": "Final week", "title": "It’s ready to swim in", "text": "We test the pipework, fill the pool and balance the water. Covers, plants and finishing touches go in last.", "get": "A finished, tested pool", "img": "/img/2024-02-granary-pool-2.webp", "alt": "The finished Granary pool with dark tiles" },
+  { "when": "Every year", "title": "We look after it", "text": "We can service it, open it in spring and close it for winter. If something goes wrong, you call the same local team.", "get": "Someone to ring who knows your pool" }
+ ]
+}

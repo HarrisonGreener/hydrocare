@@ -103,10 +103,10 @@ const pole = (g, shade) => {
 };
 
 /* ---- the game ---- */
-export function open(root) {
-  const $ = n => root.querySelector('.skim-' + n), invite = $('invite'), game = $('game'), cv = $('water'), card = $('card'), title = $('title'), text = $('text'), go = $('go'), say = $('say'), score = $('score'), time = $('time');
-  const g = cv.getContext('2d'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, pace = calm ? .5 : 1, off = new AbortController(), on = (t, e, f, o) => t.addEventListener(e, f, { signal: off.signal, ...o });
-  let S = 0, art, state = 'ready', leaves, rings, pile, net, keys = {}, left, got, sank, next, clock = 0, last = 0, raf = 0, quiet = 0, mem = 0, later = 0;
+export function mount(root) {
+  const $ = n => root.querySelector('.skim-' + n), game = $('game'), cv = $('water'), card = $('card'), title = $('title'), text = $('text'), go = $('go'), say = $('say'), help = $('keys'), score = $('score'), time = $('time');
+  const g = cv.getContext('2d'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, pace = calm ? .5 : 1, on = (t, e, f) => t.addEventListener(e, f);
+  let S = 0, art, state = 'ready', leaves, rings, pile, net, keys = {}, left, got, sank, next, clock = 0, last = 0, raf = 0, quiet = 0, mem = 0, later = 0, seen = false;
   const best = v => { try { if (v) localStorage.setItem('hydrocare-skim', v); return +localStorage.getItem('hydrocare-skim') || 0; } catch { if (v) mem = v; return mem; } };
 
   // draw every still part once, at the size it will be shown
@@ -181,10 +181,12 @@ export function open(root) {
     for (const l of leaves) if (l.st === 'net') at(art.leaves[l.k].top, l.x, l.y - up * 6, l.r, 86 * l.size * k); else if (l.st === 'fly') { at(art.leaves[l.k].shade, l.x + 14 + l.h * 40, l.y + 18 + l.h * 80, l.r, 110, .35); at(art.leaves[l.k].top, l.x, l.y, l.r, 86 * mix(l.size, .84, Math.min(1, l.t / .75)) * (1 + l.h * .4)); } else if (l.st === 'air') at(art.leaves[l.k].top, l.x, l.y, l.r, 86 * l.size * (1 + l.h * .6), Math.min(1, l.t * 2.5));
   };
 
-  const frame = now => { raf = 0; const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; step(dt); draw(); if (state === 'play' || state === 'end') raf = requestAnimationFrame(frame); };
+  // before the first game, leaves drift only while the pool is on screen
+  const idle = () => state === 'ready' && seen && !calm && !document.hidden;
+  const frame = now => { raf = 0; const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; step(dt); draw(); if (state === 'play' || state === 'end' || idle()) raf = requestAnimationFrame(frame); };
   const run = () => { last = performance.now(); if (!raf) raf = requestAnimationFrame(frame); }, stop = () => { cancelAnimationFrame(raf); raf = 0; };
-  const show = (h, p, b) => { stop(); title.textContent = h; text.textContent = p; go.textContent = b; card.inert = false; card.classList.add('skim-on'); cv.tabIndex = -1; };
-  const play = () => { if (state !== 'paused') { reset(); say.textContent = ''; } state = 'play'; keys = {}; card.classList.remove('skim-on'); card.inert = true; cv.tabIndex = 0; cv.focus({ preventScroll: true }); run(); };
+  const show = (h, p, b) => { stop(); title.textContent = h; text.textContent = p; go.textContent = b; help.hidden = state === 'done'; card.inert = false; card.classList.add('skim-on'); cv.tabIndex = -1; };
+  const play = () => { if (state !== 'paused') { reset(); say.textContent = ''; } state = 'play'; keys = {}; game.classList.add('skim-live'); card.classList.remove('skim-on'); { const b = game.getBoundingClientRect(); if (b.top < 80 || b.bottom > innerHeight) game.scrollIntoView({ block: 'end', behavior: calm ? 'auto' : 'smooth' }); } card.inert = true; cv.tabIndex = 0; cv.focus({ preventScroll: true }); run(); };
   const pause = () => { if (state !== 'play') return; state = 'paused'; keys = {}; show('Paused', `${Math.ceil(left)} seconds left`, 'Carry on'); };
   const finish = () => {
     state = 'end'; keys = {}; quiet = performance.now() + 2100; setTimeout(() => {
@@ -192,18 +194,18 @@ export function open(root) {
       const line = record ? 'That’s your best score so far.' : got === was && got ? 'That matches your best score.' : `Your best score is ${was}.`; const had = document.activeElement === cv; show(`You scooped ${n(got)}`, line, 'Play again'); say.textContent = `Time’s up. You scooped ${n(got)}. ${line}`; if (had) go.focus({ preventScroll: true });
     }, 1200);
   };
-  const close = () => { state = 'shut'; stop(); off.abort(); eye.disconnect(); size.disconnect(); game.classList.remove('skim-on'); game.hidden = true; invite.hidden = false; invite.focus(); };
+  const rest = () => { state = 'ready'; reset(); game.classList.remove('skim-live'); show('Skim the pool', 'How many leaves can you scoop in 30 seconds?', 'Start'); draw(); if (idle()) run(); };
+  const close = () => { rest(); go.focus({ preventScroll: true }); };
 
   // keys only do anything here while the pool itself has the focus; `quiet` swallows presses left over when the time runs out
   on(root, 'keydown', e => {
-    if (e.key === 'Escape') { e.preventDefault(); return close(); } const mine = /^(Arrow(Up|Down|Left|Right)| )$/.test(e.key); if (!mine || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Escape' && state !== 'ready') { e.preventDefault(); return close(); } const mine = /^(Arrow(Up|Down|Left|Right)| )$/.test(e.key); if (!mine || e.ctrlKey || e.metaKey || e.altKey) return;
     if (performance.now() < quiet) return e.preventDefault(); if (state === 'play' && e.target === cv) { e.preventDefault(); keys[e.key] = true; if (e.key === ' ') keys.tap = true; }
   });
   on(window, 'keyup', e => { keys[e.key] = false; });
-  on(cv, 'blur', () => pause()); on(document, 'visibilitychange', () => document.hidden && pause()); on(go, 'click', () => performance.now() > quiet && play()); root.querySelectorAll('.skim-close').forEach(b => on(b, 'click', close));
-  on(cv, 'pointerdown', () => state === 'play' && cv.focus()); on(matchMedia('(min-width:600px) and (hover:hover) and (pointer:fine)'), 'change', e => e.matches || close());
-  const eye = new IntersectionObserver(([e]) => { if (!e.isIntersecting) pause(); }, { threshold: .3 }), size = new ResizeObserver(() => { clearTimeout(later); later = setTimeout(() => { if (cv.clientWidth && state !== 'shut') { paint(); if (!raf) draw(); if (state === 'play') game.scrollIntoView({ block: 'end' }); } }, 120); });
+  on(cv, 'blur', () => pause()); on(document, 'visibilitychange', () => { if (document.hidden) pause(); else if (idle()) run(); }); on(go, 'click', () => performance.now() > quiet && play()); on(card, 'click', e => { if (e.target === card && performance.now() > quiet) play(); }); on($('close'), 'click', close);
+  on(cv, 'pointerdown', () => state === 'play' && cv.focus());
+  const eye = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!seen) pause(); else if (idle()) run(); }, { threshold: .3 }), size = new ResizeObserver(() => { clearTimeout(later); later = setTimeout(() => { if (cv.clientWidth) { paint(); if (!raf) draw(); if (state === 'play') game.scrollIntoView({ block: 'end' }); } }, 120); });
 
-  invite.hidden = true; game.hidden = false; S = 0; fit(clamp(cv.clientWidth / cv.clientHeight * H, 700, 4000)); reset(); paint(); draw(); show('Skim the pool', 'Move the net with the arrow keys and press the space bar to scoop up the leaves.', 'Start');
-  game.offsetWidth; game.classList.add('skim-on'); eye.observe(cv); size.observe(cv); game.scrollIntoView({ block: 'end', behavior: calm ? 'auto' : 'smooth' }); go.focus({ preventScroll: true });
+  S = 0; fit(clamp(cv.clientWidth / cv.clientHeight * H, 700, 4000)); reset(); paint(); rest(); eye.observe(cv); size.observe(cv);
 }

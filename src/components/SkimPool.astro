@@ -1,14 +1,24 @@
 ---
-// A small game at the bottom of the footer, for computers only: touchscreens and windows under 600px never see it. The page carries just the button: src/scripts/skim.js loads when it is clicked.
+// A small game at the bottom of the footer, for computers only: touchscreens and windows under 600px never see it or load it.
+// src/scripts/skim.js loads when someone scrolls near it. The keys do nothing here until they press Start.
+const arrow = 'm6 14 6-6 6 6';
 ---
 <section class="skim" aria-label="Skim the pool, a small game">
-  <p class="skim-line">You’ve scrolled all the way down here, so you may as well clean the pool.</p>
-  <button class="skim-invite" type="button"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.500 9.500 6-6 7 4.500.5 6-5 .5-4 2.500Z M6.500 6.500l7.500 8 M10 13l6-5.500 M15.500 13.500 23 23" /></svg><span>Skim the pool, a 30-second game</span></button>
-  <div class="skim-game" hidden>
-    <div class="skim-bar"><span>Leaves scooped <strong class="skim-score">0</strong></span><span>Seconds left <strong class="skim-time">30</strong></span><button class="skim-close" type="button">Close</button></div>
+  <div class="skim-game">
+    <div class="skim-top">
+      <p class="skim-line">You’ve scrolled all the way down here, so you may as well clean the pool.</p>
+      <div class="skim-bar"><span>Leaves scooped <strong class="skim-score">0</strong></span><span>Seconds left <strong class="skim-time">30</strong></span><span class="skim-hint">Arrow keys to move, space bar to scoop</span><button class="skim-close" type="button">Stop</button></div>
+    </div>
     <div class="skim-stage">
-      <canvas class="skim-water" width="1200" height="640" tabindex="-1" role="application" aria-label="The pool. Arrow keys move the net, the space bar scoops, Escape closes the game."></canvas>
-      <div class="skim-card"><h2 class="skim-title">Skim the pool</h2><p class="skim-text"></p><button class="btn skim-go" type="button">Start</button></div>
+      <canvas class="skim-water" width="1200" height="640" tabindex="-1" role="application" aria-label="The pool. Arrow keys move the net, the space bar scoops, Escape stops the game."></canvas>
+      <div class="skim-card"><div class="skim-panel">
+        <h2 class="skim-title">Skim the pool</h2><p class="skim-text">How many leaves can you scoop in 30 seconds?</p>
+        <div class="skim-keys">
+          <div><div class="skim-pad" aria-hidden="true">{[0, 270, 180, 90].map(r => <kbd><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style={`transform:rotate(${r}deg)`}><path d={arrow} /></svg></kbd>)}</div><span>Arrow keys move the net</span></div>
+          <div><div class="skim-pad skim-space" aria-hidden="true"><kbd>Space</kbd></div><span>Space bar scoops</span></div>
+        </div>
+        <button class="btn skim-go" type="button">Start</button>
+      </div></div>
     </div>
     <p class="skim-say" role="status"></p>
   </div>
@@ -16,18 +26,24 @@
 <style>
 .skim{display:none;position:relative;margin-top:36px;text-align:center;font-size:16px}
 @media(min-width:600px) and (hover:hover) and (pointer:fine){:global(.js) .skim{display:block}}
-.skim [hidden]{display:none}
-.skim-line{margin:0 auto 6px;padding-inline:var(--pad);color:#fff;font-size:20px;font-weight:700;line-height:1.4;text-wrap:balance}.skim:has(.skim-game:not([hidden])) .skim-line{display:none}
-.skim-invite{display:inline-flex;align-items:center;gap:12px;padding:12px 16px;background:none;border:0;border-radius:2px;color:var(--mist);font-weight:600;cursor:pointer;transition:color .6s var(--ease)}.skim-invite:hover{color:#fff}.skim-invite svg{color:var(--sky)}
-.skim-game{opacity:0;transition:opacity .9s var(--ease)}.skim-game.skim-on{opacity:1}
-.skim-bar{display:flex;align-items:center;gap:32px;min-height:60px;padding-inline:var(--pad);color:var(--mist)}.skim-bar strong{display:inline-block;min-width:1.6em;margin-left:6px;color:#fff;font-size:22px;font-weight:800;text-align:left;font-variant-numeric:lining-nums tabular-nums}
-.skim-close{margin-left:auto;padding:10px 0 10px 16px;background:none;border:0;font-weight:700;cursor:pointer;transition:color .6s var(--ease)}.skim-close:hover{color:var(--sun)}
-.skim-stage{position:relative;height:clamp(340px,100svh - 148px,62vw);overflow:hidden}.skim-water{display:block;width:100%;height:100%;background:var(--deepwater)}.skim-water:focus{outline:0}.skim-stage:has(.skim-water:focus-visible){outline:3px solid var(--sun);outline-offset:-3px}
-.skim-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:rgba(15,34,40,.74);opacity:0;visibility:hidden;transition:opacity .7s var(--ease),visibility 0s .7s}.skim-card.skim-on{opacity:1;visibility:visible;transition:opacity .7s var(--ease)}
-.skim-title{font-size:clamp(30px,3.4vw,46px)}.skim-text{max-width:26em;margin:0 0 8px;font-size:19px;line-height:1.5}
+.skim-top{display:grid;align-items:center;min-height:64px;padding-inline:var(--pad)}.skim-top>*{grid-area:1/1;transition:opacity .6s var(--ease),visibility 0s .6s}
+.skim-line{margin:0;padding-block:10px;color:#fff;font-size:20px;font-weight:700;line-height:1.4;text-wrap:balance}
+.skim-bar{display:flex;align-items:center;gap:32px;color:var(--mist);opacity:0;visibility:hidden}.skim-bar strong{display:inline-block;min-width:1.6em;margin-left:6px;color:#fff;font-size:22px;font-weight:800;text-align:left;font-variant-numeric:lining-nums tabular-nums}
+.skim-game.skim-live .skim-bar{opacity:1;visibility:visible;transition:opacity .6s var(--ease)}.skim-game.skim-live .skim-line{opacity:0;visibility:hidden}
+.skim-hint{margin-left:auto;color:#fff;font-weight:600}
+.skim-close{padding:10px 0 10px 16px;background:none;border:0;font-weight:700;cursor:pointer;transition:color .6s var(--ease)}.skim-close:hover{color:var(--sun)}
+.skim-stage{position:relative;height:clamp(400px,42vw,min(600px,100svh - 160px));overflow:hidden}.skim-water{display:block;width:100%;height:100%;background:var(--deepwater)}.skim-water:focus{outline:0}.skim-stage:has(.skim-water:focus-visible){outline:3px solid var(--sun);outline-offset:-3px}
+.skim-card{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .7s var(--ease),visibility 0s .7s}.skim-card.skim-on{opacity:1;visibility:visible;transition:opacity .7s var(--ease)}
+.skim-panel{padding:26px 36px 30px;background:rgba(15,34,40,.93);border-radius:3px;cursor:auto}
+.skim-title{font-size:clamp(28px,2.8vw,38px)}.skim-text{margin:8px 0 0;font-size:18px;line-height:1.5}
+.skim-keys{display:flex;align-items:flex-end;justify-content:center;gap:40px;margin:20px 0 24px;font-weight:600;color:#fff}.skim-keys[hidden]{display:none}.skim-text:has(+.skim-keys[hidden]){margin-bottom:22px}
+.skim-pad{display:grid;grid-template-columns:repeat(3,42px);gap:5px;justify-content:center;margin-bottom:10px}.skim-pad kbd{display:grid;place-items:center;height:38px;border:1.5px solid var(--sky);border-bottom-width:4px;border-radius:3px;color:#fff;font:700 15px/1 inherit;font-family:inherit}.skim-pad kbd:first-child{grid-column:2}.skim-pad kbd:nth-child(2){grid-column:1}
+.skim-space{grid-template-columns:172px}.skim-space kbd:first-child{grid-column:1}
 .skim-say{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:860px){.skim-hint{display:none}.skim-close{margin-left:auto}}
 </style>
 <script>
-const root = document.querySelector<HTMLElement>('.skim')!, btn = root.querySelector<HTMLButtonElement>('.skim-invite')!, words = btn.querySelector('span')!;
-btn.addEventListener('click', async () => { if (btn.ariaBusy === 'true') return; btn.ariaBusy = 'true'; try { (await import('../scripts/skim.js')).open(root); } catch { words.textContent = 'The game isn’t loading. Please try again.'; } btn.ariaBusy = 'false'; });
+const root = document.querySelector<HTMLElement>('.skim')!;
+const near = new IntersectionObserver(async ([e]) => { if (!e.isIntersecting) return; near.disconnect(); try { (await import('../scripts/skim.js')).mount(root); } catch { root.style.display = 'none'; } }, { rootMargin: '500px' });
+near.observe(root);
 </script>

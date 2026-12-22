@@ -201,7 +201,7 @@ export function open(root) {
   });
   on(window, 'keyup', e => { keys[e.key] = false; });
   on(cv, 'blur', () => pause()); on(document, 'visibilitychange', () => document.hidden && pause()); on(go, 'click', () => performance.now() > quiet && play()); root.querySelectorAll('.skim-close').forEach(b => on(b, 'click', close));
-  on(cv, 'pointerdown', () => state === 'play' && cv.focus()); on(matchMedia('(min-width:861px) and (hover:hover) and (pointer:fine)'), 'change', e => e.matches || close());
+  on(cv, 'pointerdown', () => state === 'play' && cv.focus()); on(matchMedia('(min-width:600px) and (hover:hover) and (pointer:fine)'), 'change', e => e.matches || close());
   const eye = new IntersectionObserver(([e]) => { if (!e.isIntersecting) pause(); }, { threshold: .3 }), size = new ResizeObserver(() => { clearTimeout(later); later = setTimeout(() => { if (cv.clientWidth && state !== 'shut') { paint(); if (!raf) draw(); if (state === 'play') game.scrollIntoView({ block: 'end' }); } }, 120); });
 
   invite.hidden = true; game.hidden = false; S = 0; fit(clamp(cv.clientWidth / cv.clientHeight * H, 700, 4000)); reset(); paint(); draw(); show('Skim the pool', 'Move the net with the arrow keys and press the space bar to scoop up the leaves.', 'Start');

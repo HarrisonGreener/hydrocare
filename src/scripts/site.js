@@ -1,8 +1,8 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 // header
-const top = $('.top'); const onScroll = () => top.classList.toggle('solid', scrollY > 60); addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const top = $('.top'); const pill = $('.pill'); const onScroll = () => { top.classList.toggle('solid', scrollY > 60); pill?.classList.toggle('on', scrollY > innerHeight * .75); }; addEventListener('scroll', onScroll, { passive: true }); onScroll();
 const b = $('.burger'), main = $('.main'); const menu = o => { document.body.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Close menu' : 'Menu'); document.body.style.overflow = o ? 'hidden' : ''; }; b.addEventListener('click', () => menu(!document.body.classList.contains('open')));
-matchMedia('(min-width:1121px)').addEventListener('change', e => e.matches && menu(false));
+matchMedia('(min-width:1201px)').addEventListener('change', () => menu(false)); document.addEventListener('click', e => { if (document.body.classList.contains('open') && !top.contains(e.target)) menu(false); });
 $$('.exp').forEach(x => x.addEventListener('click', () => { const d = x.closest('.drop'), o = !d.classList.contains('on'); $$('.drop.on').forEach(y => { y.classList.remove('on'); $('.exp', y).setAttribute('aria-expanded', false); }); d.classList.toggle('on', o); x.setAttribute('aria-expanded', o); }));
 addEventListener('keydown', e => { if (e.key !== 'Escape') return; menu(false); main.classList.add('shut'); if (main.contains(document.activeElement)) document.activeElement.blur(); }); ['pointermove', 'focusin'].forEach(t => main.addEventListener(t, () => main.classList.remove('shut')));
 // site search

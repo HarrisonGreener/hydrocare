@@ -1,5 +1,5 @@
 ---
-// Visiting the shop. The map itself sits at the bottom of every page (src/layouts/Base.astro).
+// Visiting the shop. The map itself sits above the footer on every page (src/layouts/Base.astro).
 import site from '../data/site.json';
 const dir = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${site.name}, ${site.address.join(', ')}`)}`;
 ---

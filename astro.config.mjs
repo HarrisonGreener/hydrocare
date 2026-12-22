@@ -1,5 +1,5 @@
 import { defineConfig } from 'astro/config';
-import fs from 'node:fs'; import { fileURLToPath } from 'node:url';
+import share from './tools/share.mjs'; import fs from 'node:fs'; import { fileURLToPath } from 'node:url';
 // Adds the description from src/data/photo-alts.json to any photo that hasn't got one
 const photoAlts = { name: 'photo-alts', hooks: { 'astro:build:done': ({ dir }) => {
   const alts = JSON.parse(fs.readFileSync('src/data/photo-alts.json', 'utf8')), root = fileURLToPath(dir), esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -10,7 +10,7 @@ export default defineConfig({
   site: 'https://www.hydrocare.co.uk',
   trailingSlash: 'always',
   vite: { build: { modulePreload: false } },
-  integrations: [photoAlts],
+  integrations: [photoAlts, share],
   build: { format: 'directory' },
   // Old addresses that should keep working
   redirects: {

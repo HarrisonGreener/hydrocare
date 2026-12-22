@@ -13,7 +13,7 @@ for (const f of walk(OUT)) {
     .replace(/(content="\d+;\s*url=)\/(?!\/)/g, `$1${BASE}/`)
     .replace(/((?:&quot;|&#34;)img(?:&quot;|&#34;):(?:&quot;|&#34;))\//g, `$1${BASE}/`)
     .replace(/(href:\s*["'\`])\/(?!\/)/g, `$1${BASE}/`)
-    .replace(/(<meta property="og:image" content=")https:\/\/www\.hydrocare\.co\.uk/g, `$1${HOST}${BASE}`);
+    .replace(/(<meta property="og:(?:image|url)" content=")https:\/\/www\.hydrocare\.co\.uk/g, `$1${HOST}${BASE}`);
   fs.writeFileSync(f, t);
 }
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');

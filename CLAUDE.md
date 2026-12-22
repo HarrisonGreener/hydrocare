@@ -7,6 +7,7 @@ Static Astro site. Preview: https://harrisongreener.github.io/hydrocare/ (branch
 - Most pages come from `src/pages/[slug].astro`. Shared styles: `src/styles/site.css`.
 - Planner: `src/pages/build-your-pool.astro` (controls), `src/scripts/planner-shapes.js` (options, sizes, link codes), `planner-scene.js` (3D), `planner-tub.js` (hot tubs), `planner-ar.js` (phone camera).
 - Photo descriptions: `src/data/photo-alts.json`, filled in at build.
+- Link pictures (what shows when a link is texted): `tools/share.mjs` makes one per page at build from the page's photo. The home one uses `tools/share-home.png`.
 - Old addresses must keep working: add a redirect in `astro.config.mjs` for any page removed or renamed.
 
 ## Build, check, publish

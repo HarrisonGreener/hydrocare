@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import products from '../data/products.json';
 const has = s => s && fs.existsSync('public' + s);
-// Photos lost from the old server, with what stands in for them
-const swap = { '/img/2025-11-hydrocare-lifestyle-post-featured-images.webp': '/img/cold-water.webp', '/img/2024-10-james-assessing-a-swimming-pool-plant-room.webp': '/img/2025-01-energy-efficient-pool-system.webp' };
+// Photos not carried over from the old site, with what stands in for them
+const swap = { '/img/2025-11-hydrocare-lifestyle-post-featured-images.webp': '/img/cold-water.webp' };
 export const pic = (s, fb = '/hero/night.webp') => (has(s) ? s : swap[s] || fb);
 // Drop images that no longer exist on the server, headings with nothing under them, and the review heading (reviews have their own block)
 export function tidy(h) {

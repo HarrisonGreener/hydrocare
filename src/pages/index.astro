@@ -1,4 +1,5 @@
 ---
+import Slider from '../components/Slider.astro';
 import Base from '../layouts/Base.astro'; import Cta from '../components/Cta.astro'; import Reviews from '../components/Reviews.astro'; import Product from '../components/Product.astro'; import Hero from '../components/DayNight.astro';
 import projects from '../data/projects.json'; import posts from '../data/posts.json'; import { shop, pic, date } from '../lib/content.js'; import { projectName } from '../lib/projects.js'; import Brands from '../components/Brands.astro';
 const pick = ['full-swimming-pool-refurbishment-rotherfield-east-sussex', 'the-harvey-project', 'swimming-pool-refurbishment-cooden-beach-east-sussex'].map(s => projects.find(p => p.slug === s));
@@ -35,13 +36,12 @@ const top = ['zodiac-freerider-rf-5400iq-swimming-pool-robot-cleaner', 'heat-pum
 </div></section>
 <Reviews />
 <Brands />
-<section class="sec"><div class="wrap">
-  <div class="headrow rise"><h2>Pool <em>advice</em></h2><a class="btn ghost" href="/news/">All articles</a></div>
-  <div class="grid">{posts.slice(0, 3).map(p => <a class="card rise" href={`/news/${p.slug}/`}><div class="ph"><img src={pic(p.img)} alt="" loading="lazy"></div><h3>{p.h1}</h3><p class="muted">{date(p.date)}</p></a>)}</div>
+<section class="sec advice"><div class="wrap">
+  <Slider label="articles"><h2 slot="head">Pool <em>advice</em></h2><a slot="more" class="btn ghost" href="/news/">All articles</a>{posts.slice(0, 8).map(p => <a class="card" href={`/news/${p.slug}/`}><div class="ph"><img src={pic(p.img)} alt="" loading="lazy"></div><h3>{p.h1}</h3><p class="muted">{date(p.date)}</p></a>)}</Slider>
 </div></section>
 <Cta />
 </Base>
-<style>
+<style>.advice{padding-block:clamp(56px,5.5vw,88px)}.advice .card .ph{aspect-ratio:16/10}.advice .card h3{font-size:20px;margin:16px 0 4px}
 .need{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,90px);margin-top:56px;align-items:start}.list a{display:block;text-decoration:none;padding:20px 0;border-top:1px solid rgba(15,34,40,.16)}.list h3{font-size:clamp(30px,3.4vw,50px);font-weight:900;letter-spacing:-.04em;line-height:1.05;transition:color .6s var(--ease)}.list p{margin:6px 0 0;color:var(--slate)}.list a:hover h3,.list a.on h3{color:var(--deepwater)}
 .shots{position:sticky;top:120px;aspect-ratio:4/5;border-radius:3px;overflow:hidden;background:#fff}.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s var(--ease)}.shots .fit{object-fit:contain;padding:12%}.shots .on{opacity:1}
 .two{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,110px);align-items:center}.tall{border-radius:3px;aspect-ratio:5/6;object-fit:cover;width:100%}

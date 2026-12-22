@@ -1,0 +1,6 @@
+---
+// Only for real ratings: "stars" in reviews.json is what each customer gave on Google.
+const { n } = Astro.props;
+---
+{n && <span class="st" role="img" aria-label={`${n} out of 5 stars`}>{[1, 2, 3, 4, 5].map(i => <svg viewBox="0 0 20 20" aria-hidden="true" class={i > n ? 'off' : ''}><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8Z" /></svg>)}</span>}
+<style>.st{display:flex;gap:4px;margin:0 0 16px}.st svg{width:22px;height:22px;fill:var(--sun)}.st .off{opacity:.25}</style>

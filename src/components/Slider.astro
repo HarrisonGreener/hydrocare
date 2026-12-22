@@ -1,0 +1,13 @@
+---
+// A row that slides along: arrows on a computer, a swipe on a phone. The heading goes in the "head" slot and each item is a direct child.
+const { label, per = 4 } = Astro.props;
+---
+<div class="slider" style={`--per:${per}`}><div class="headrow rise"><slot name="head" /><div class="ar"><slot name="more" /><button type="button" data-go="-1" aria-label={`Previous ${label}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button><button type="button" data-go="1" aria-label={`More ${label}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button></div></div>
+<div class="track" role="group" aria-label={label} tabindex="0"><slot /></div></div>
+<style>.headrow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;align-items:center;margin-bottom:clamp(28px,3vw,44px)}.ar{display:flex;gap:10px;align-items:center}.ar button{width:54px;height:54px;border:1px solid rgba(255,255,255,.55);border-radius:2px;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .5s var(--ease),color .5s var(--ease),opacity .5s var(--ease)}.ar button:hover:not([disabled]){background:#fff;color:var(--night)}.ar button[disabled]{opacity:.3;cursor:default}.ar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.track{--g:clamp(18px,2vw,32px);display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}.track::-webkit-scrollbar{display:none}.track>:global(*){flex:0 0 calc((100% - (var(--per) - 1)*var(--g))/var(--per));scroll-snap-align:start;min-width:0}
+@media(max-width:1100px){.track>:global(*){flex-basis:calc((100% - var(--g))/2)}}@media(max-width:640px){.track>:global(*){flex-basis:86%}.ar{width:100%}.ar button:first-of-type{margin-left:auto}}@media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}</style>
+<script>
+document.querySelectorAll('.slider').forEach(s => { const t = s.querySelector<HTMLElement>('.track')!, bs = [...s.querySelectorAll<HTMLButtonElement>('[data-go]')]; const set = () => { bs[0].disabled = t.scrollLeft < 8; bs[1].disabled = t.scrollLeft > t.scrollWidth - t.clientWidth - 8; };
+  bs.forEach(b => b.addEventListener('click', () => { const w = (t.children[1] as HTMLElement).offsetLeft - (t.children[0] as HTMLElement).offsetLeft; t.scrollBy({ left: Number(b.dataset.go) * w * Math.max(1, Math.floor((t.clientWidth + 40) / w)) }); })); t.addEventListener('scroll', set, { passive: true }); addEventListener('resize', set); set(); });
+</script>

@@ -116,5 +116,18 @@ details{border-bottom:1px solid var(--line);max-width:900px}.light details{borde
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* footer: everything centred, logo and address on their own row */
 .foot{text-align:center}.foot .cols4{grid-template-columns:repeat(3,minmax(0,260px));justify-content:center;gap:56px clamp(32px,6vw,96px)}.foot .cols4>:first-child{grid-column:1/-1}.foot .cols4>:first-child img{margin-inline:auto;display:block}.foot .tex{right:auto;left:50%;transform:translate(-50%,-50%)}
-@media(max-width:860px){.foot .cols4{grid-template-columns:1fr 1fr;gap:44px 20px}.foot .cols4>:last-child{grid-column:1/-1}.foot .soc{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px}}
+@media(max-width:860px){.foot .cols4{grid-template-columns:1fr 1fr;gap:44px 20px}.foot .cols4>:last-child{grid-column:1/-1}.foot .soc{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px}}
 @media(max-width:860px){.foot{padding-bottom:104px}}
+/* no single words left on the last line. Older browsers use balance, newer ones pretty */
+p,li,summary,label,legend,small,dd,dt,td,figcaption,blockquote,.btn,.chip{text-wrap:balance;text-wrap:pretty}
+.hr{display:block}.hr>span{display:inline}@media(max-width:560px){.hr+.hr{margin-top:8px}.hr>span{display:block}.fmap small{max-width:none;white-space:nowrap}.fmap b{left:calc(50% + 40px);font-size:22px}.fmap small{font-size:14px}.fmap p{background:rgba(27,62,72,.92);right:0;top:0;bottom:auto;padding:6px var(--pad) 6px 12px}}
+.field input:focus,.field textarea:focus,.field select:focus,.light .field :focus-visible{outline:0;border-color:var(--night);box-shadow:inset 0 0 0 1px var(--night)}
+/* phones: tables stack, long web addresses wrap, footer links are easier to tap */
+.copy{overflow-wrap:break-word}.copy p>a,.copy strong,.copy li>a{overflow-wrap:anywhere}
+@media(max-width:640px){.copy table,.copy tbody,.copy tr,.copy td{display:block}.copy tr.hd{display:none}.copy tr{padding:18px 0;border-bottom:1px solid rgba(127,150,156,.35)}.copy tr:nth-child(2){border-top:1px solid rgba(127,150,156,.35)}.copy td{border:0;padding:0}.copy td:first-child{font-weight:800;font-size:19px;margin-bottom:8px}.copy td[data-l]{margin-top:6px}.copy td[data-l]::before{content:attr(data-l);display:block;font-size:15px;font-weight:700;opacity:.75}}
+@media(max-width:860px){.foot .cols4 li{margin:0}.foot .cols4 li a{display:inline-block;padding:6px 4px}.foot .cols4 .soc a{display:inline-flex;padding:9px 4px;gap:9px}.foot .small{align-items:center}.foot .small{font-size:15px;gap:2px 22px}.foot .small a,.foot .small button{padding:8px 0}.foot b{white-space:nowrap;font-size:16px}.top .logo{padding-block:9px}}
+.fmap .nw{position:static;background:none;padding:0;color:inherit;font:inherit;display:inline-block;white-space:nowrap}@media(max-width:400px){.fmap small{white-space:normal}.fmap b{right:12px}}
+address{text-wrap:balance;text-wrap:pretty}
+summary,.chip,small,legend,label b,label span,figcaption{text-wrap:balance}
+@media(max-width:560px){.phero .btns .btn{flex:1 1 auto;text-align:center;justify-content:center}.copy .gallery{grid-template-columns:1fr 1fr;gap:8px}}
+@media(max-width:560px){.copy .gallery>:last-child:nth-child(odd){grid-column:1/-1}}

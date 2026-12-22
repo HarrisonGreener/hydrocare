@@ -5,8 +5,10 @@ const has = s => s && fs.existsSync('public' + s);
 const swap = { '/img/2025-11-hydrocare-lifestyle-post-featured-images.webp': '/img/cold-water.webp' };
 export const pic = (s, fb = '/hero/night.webp') => (has(s) ? s : swap[s] || fb);
 // Drop images that no longer exist on the server, headings with nothing under them, and the review heading (reviews have their own block)
+// Copies each column heading onto its cells, so tables can stack on a phone
+const labels = h => h.replace(/<table[\s\S]*?<\/table>/g, t => { const rows = [...t.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(r => [...r[1].matchAll(/<t[dh]>([\s\S]*?)<\/t[dh]>/g)].map(c => c[1].replace(/<[^>]+>/g, "").trim())); let r = -1; return t.replace(/<tr>([\s\S]*?)<\/tr>/g, (m, c) => { r++; let i = -1; return r ? `<tr>${c.replace(/<td>/g, () => (++i ? `<td data-l="${rows[0][i]}">` : "<td>"))}</tr>` : `<tr class="hd">${c}</tr>`; }); });
 export function tidy(h) {
-  return h.replace(/<img src="([^"]+)"[^>]*>/g, (m, s) => (has(s) ? m : ''))
+  return labels(h).replace(/<img src="([^"]+)"[^>]*>/g, (m, s) => (has(s) ? m : ''))
     .replace(/<figure>\s*<\/figure>/g, '')
     .replace(/<h2>(<strong>)?Client testimonials(<\/strong>)?<\/h2>\s*(<p>We take pride[^<]*<\/p>)?/g, '')
     .replace(/(<h[23][^>]*>)\s*<strong>(.*?)<\/strong>\s*(<\/h[23]>)/g, '$1$2$3')

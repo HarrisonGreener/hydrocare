@@ -3,5 +3,5 @@
 import site from '../data/site.json';
 const dir = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${site.name}, ${site.address.join(', ')}`)}`;
 ---
-<section class="sec visit" id="visit"><div class="wrap v"><h2>Come and<br><em>see us</em></h2><address>{site.address.map(l => <>{l}<br /></>)}</address><div><p>{site.hours.map(h => <>{h}<br /></>)}</p><p class="muted">Not everything online is on the shelf, so call ahead for a specific item.</p><div class="btns"><a class="btn" href={dir}>Get directions</a></div></div></div></section>
+<section class="sec visit" id="visit"><div class="wrap v"><h2>Come and<br><em>see us</em></h2><address>{site.address.map(l => <>{l}<br /></>)}</address><div><p>{site.hours.map(h => <span class="hr"><span>{h.split(": ")[0]}: </span><span>{h.split(": ")[1]}</span></span>)}</p><p class="muted">Not everything online is on the shelf, so call ahead for a specific item.</p><div class="btns"><a class="btn" href={dir}>Get directions</a></div></div></div></section>
 <style>.visit{background:var(--night);scroll-margin-top:70px}.v{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:36px clamp(36px,5vw,88px)}address{font-style:normal;font-size:clamp(19px,1.5vw,22px);font-weight:700;line-height:1.5}.v p{margin:0 0 16px}.v .btns{margin-top:28px}</style>

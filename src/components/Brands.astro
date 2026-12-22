@@ -1,13 +1,12 @@
 ---
-// Partner logos drifting slowly past. Logos are sized by area so wide and tall ones look equally big. Hover, focus or the button pauses it.
+// Partner logos drifting slowly past. Logos are sized by area so wide and tall ones look equally big. Hovering pauses it.
 import partners from '../data/partners.json'; const size = p => { const r = p.w / p.h; const h = Math.min(165, 290 / r, Math.sqrt(25000 / r)); return { h: Math.round(h), w: Math.round(h * r) }; };
 const sets = [0, 1, 2, 3];
 ---
-<section class="brands light" aria-label="The brands we work with"><div class="wrap head"><h2>The brands we work with</h2><button type="button">Pause</button></div>
+<section class="brands light" aria-label="The brands we work with"><div class="wrap head"><h2>The brands we work with</h2></div>
 <div class="belt"><div class="run">{sets.map(n => <ul aria-hidden={n > 0 ? 'true' : undefined}>{partners.map(p => <li><img src={p.src} alt={n ? '' : p.alt} width={size(p).w} height={size(p).h}></li>)}</ul>)}</div></div></section>
-<style>.brands{background:#fff;padding:clamp(72px,8vw,120px) 0;overflow:hidden}.head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:clamp(44px,5vw,76px)}.head h2{font-size:clamp(30px,3.2vw,48px)}button{background:none;border:0;padding:12px 0;font:inherit;font-size:16px;font-weight:600;color:var(--slate);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+<style>.brands{background:#fff;padding:clamp(72px,8vw,120px) 0;overflow:hidden}.head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:clamp(44px,5vw,76px)}.head h2{font-size:clamp(30px,3.2vw,48px)}
 .run{display:flex;width:max-content;animation:drift 110s linear infinite}ul{display:flex;align-items:center;list-style:none;margin:0;padding:0}li{padding:0 clamp(36px,4.2vw,72px);flex:none}img{display:block;max-width:none}
-.belt:hover .run,.brands.stop .run{animation-play-state:paused}@keyframes drift{to{transform:translateX(-50%)}}
+.belt:hover .run{animation-play-state:paused}@keyframes drift{to{transform:translateX(-50%)}}
 @media(max-width:700px){img{zoom:.72}}
-@media(prefers-reduced-motion:reduce){.run{animation:none;width:auto}ul{flex-wrap:wrap;justify-content:center;row-gap:44px}ul+ul,button{display:none}}</style>
-<script>const s = document.querySelector('.brands')!, b = s.querySelector('button')!; b.addEventListener('click', () => { const on = s.classList.toggle('stop'); b.textContent = on ? 'Play' : 'Pause'; });</script>
+@media(prefers-reduced-motion:reduce){.run{animation:none;width:auto}ul{flex-wrap:wrap;justify-content:center;row-gap:44px}ul+ul{display:none}}</style>

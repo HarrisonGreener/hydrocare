@@ -1,6 +1,6 @@
 ---
 import '../styles/site.css';
-import site from '../data/site.json'; import nav from '../data/nav.json';
+import site from '../data/site.json'; import icons from '../data/social-icons.json'; import nav from '../data/nav.json';
 const { title, desc = '', img = '/hero/night.webp', schema = [], solid = false, noindex = false } = Astro.props;
 const path = Astro.url.pathname; const canon = new URL(path, Astro.site).href;
 const here = n => path !== '/' && (path === n.href || (n.groups || []).some(g => g.links.some(l => l[1] === path)) || path.startsWith(n.href) || (n.href === '/our-shop/' && path.startsWith('/product/')));
@@ -30,9 +30,11 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [biz, ..
     {nav.map(n => <div class={n.groups ? 'drop' : ''}><div class="hd"><a href={n.href} class={here(n) ? 'here' : ''} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>{n.groups && <button class="exp" type="button" aria-expanded="false" aria-label={`More under ${n.label}`}><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>}</div>
       {n.groups && <div class="mega"><div class="wrap"><a class="pic" href={n.href} tabindex="-1"><img src={n.img} alt="" loading="lazy" width="300" height="200"><span>{n.all}</span></a><div class="cols">{n.groups.map(g => <div><b>{g.title}</b><ul class={g.links.length > 5 ? 'two' : ''}>{g.links.map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul></div>)}</div></div></div>}</div>)}
   </nav>
-  <div class="icons"><button class="ico" type="button" data-find aria-label="Search"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button><button class="ico bag" type="button" data-open-basket aria-label="Open basket"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Zm4 0V6a4 4 0 0 1 8 0v2"/></svg><span data-count></span></button></div>
-  <a class="btn" href="/book-a-visit/">Book a visit</a>
-  <button class="ico burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="26" height="26" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 8h20"/><path d="M3 18h20"/></svg></button>
+  <div class="icons"><a class="btn" href="/book-a-visit/">Book a visit</a>
+    <button class="ico bag" type="button" data-open-basket aria-label="Open basket"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Zm4 0V6a4 4 0 0 1 8 0v2"/></svg><span data-count></span></button>
+    <button class="ico" type="button" data-find aria-label="Search"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+    <button class="ico burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="26" height="26" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 8h20"/><path d="M3 18h20"/></svg></button>
+  </div>
 </div></header>
 <main id="main"><slot /></main>
 <footer class="foot"><div class="wrap">
@@ -40,7 +42,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [biz, ..
     <div><img src="/logo/hydrocare-logo-white.svg" alt="Hydrocare Leisure ltd" width="190" height="111"><p class="muted" style="margin-top:24px">{site.address.map(l => <>{l}<br /></>)}</p><p><a href={`tel:${site.tel}`}><strong>{site.phone}</strong></a><br><a href={`mailto:${site.email}`}>{site.email}</a></p><p class="muted">{site.hours.map(l => <>{l}<br /></>)}</p></div>
     <div><b>Pools and hot tubs</b><ul>{[['Pool design', '/pool-design/'], ['Construction', '/pool-construction/'], ['Renovation', '/pool-renovation/'], ['Servicing', '/pool-servicing-and-maintenance/'], ['Surveys', '/swimming-pool-survey/'], ['Pool covers', '/pool-covers/'], ['Hot tubs', '/hot-tub/']].map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul></div>
     <div><b>Hydrocare</b><ul>{[['About', '/about/'], ['Meet the team', '/meet-the-team/'], ['Projects', '/portfolio/'], ['Shop', '/our-shop/'], ['Help', '/help/'], ['Where we work', '/areas/'], ['News', '/news/'], ['Careers', '/careers/'], ['Contact', '/contact-hydrocare/']].map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul></div>
-    <div><b>Follow</b><ul>{Object.entries(site.social).map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul><p class="muted" style="margin-top:24px">SPATA members. Our engineers are individual members of ISPE, the Institute of Swimming Pool Engineers.</p></div>
+    <div><b>Follow</b><ul class="soc">{Object.entries(site.social).map(([l, h]) => <li><a href={h}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={icons[l]} /></svg>{l}</a></li>)}</ul><p class="muted" style="margin-top:24px">SPATA members. Our engineers are individual members of ISPE, the Institute of Swimming Pool Engineers.</p></div>
   </div>
   <div class="small"><span>© {new Date().getFullYear()} {site.name}</span><span>Company {site.company}</span><span>VAT {site.vat}</span><a href="/privacy-policy/">Privacy</a><a href="/cookie-policy-uk/">Cookies</a><a href="/terms-and-conditions/">Terms</a><a href="/environmental-policy/">Environment</a><a href="/criminal-records-check-policy/">Criminal records checks</a><a href="/screening-policy/">Screening</a></div>
 </div></footer><div class="hz"></div>

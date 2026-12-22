@@ -18,19 +18,19 @@
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;isolation:isolate;overflow:hidden;padding:120px 0 110px}
 .hero .wrap{width:100%}.hero h1{font-size:clamp(44px,6.1vw,104px)}.hero .lede{color:#fff;margin-top:28px;max-width:30em}
 .scene{position:absolute;inset:0;z-index:-1}.scene img,.dusk{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 50%}
-.scene::after{content:"";transition:opacity 5s;position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,26,31,.86),rgba(10,26,31,.52) 45%,rgba(10,26,31,0) 78%),linear-gradient(0deg,rgba(15,34,40,.9),rgba(15,34,40,0) 32%),linear-gradient(180deg,rgba(15,34,40,.6),rgba(15,34,40,0) 20%)}
-.dark{filter:brightness(.62) saturate(.7);transition:opacity 4.6s ease-in-out .2s}.lit{transition:opacity 2.6s ease-in-out 3.6s}
+.scene::after{content:"";transition:opacity 10s ease-in-out;position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,26,31,.86),rgba(10,26,31,.52) 45%,rgba(10,26,31,0) 78%),linear-gradient(0deg,rgba(15,34,40,.9),rgba(15,34,40,0) 32%),linear-gradient(180deg,rgba(15,34,40,.6),rgba(15,34,40,0) 20%)}
+.dark{filter:brightness(.62) saturate(.7);transition:opacity 10s cubic-bezier(.45,.05,.55,.95)}.lit{transition:opacity 5s ease-in-out 7.5s}
 .dusk{background:linear-gradient(180deg,#24465c 0,#d97b46 48%,#5c3a34 100%);mix-blend-mode:multiply;opacity:0}
 .hero.day .scene::after{opacity:.74}
-.hero.day .dark,.hero.day .lit{opacity:0}.hero.go .dusk{animation:dusk 5.2s ease-in-out}
-@keyframes dusk{45%{opacity:.85}}
+.hero.day .dark,.hero.day .lit{opacity:0}.hero.go .dusk{animation:dusk 11s ease-in-out}
+@keyframes dusk{50%{opacity:.55}}
 @media(min-width:1000px){.scene img{transform:scale(1.2);transform-origin:6% 72%}}
 @media(max-width:700px){.scene::after{background:linear-gradient(0deg,rgba(10,26,31,.88),rgba(10,26,31,.45) 70%,rgba(10,26,31,.55))}}
-@media(prefers-reduced-motion:reduce){.hero .scene .dark,.hero .scene .lit{transition:opacity 3s ease!important}}
+@media(prefers-reduced-motion:reduce){.hero .scene .dark,.hero .scene .lit{transition:opacity 8s ease!important}}
 </style>
 <script>
 // Plays once by itself on every visit. It is only a fade, so it also runs for people who have asked for less motion.
 const h = document.querySelector<HTMLElement>('[data-hero]')!;
 const frames = [...h.querySelectorAll<HTMLImageElement>('.scene img')].map(i => i.decode().catch(() => {}));
-Promise.race([Promise.all(frames), new Promise(r => setTimeout(r, 4000))]).then(() => setTimeout(() => { h.classList.remove('day'); h.classList.add('go'); }, 1600));
+Promise.race([Promise.all(frames), new Promise(r => setTimeout(r, 4000))]).then(() => setTimeout(() => { h.classList.remove('day'); h.classList.add('go'); }, 2200));
 </script>

@@ -1,12 +1,12 @@
 ---
-import Base from '../../layouts/Base.astro'; import Product from '../../components/Product.astro'; import { shop, pic, gbp, tidy } from '../../lib/content.js'; import site from '../../data/site.json';
+import { trail } from '../../lib/trail.js'; import Base from '../../layouts/Base.astro'; import Product from '../../components/Product.astro'; import { shop, pic, gbp, tidy } from '../../lib/content.js'; import site from '../../data/site.json';
 export const getStaticPaths = () => shop.map(p => ({ params: { slug: p.slug }, props: { p } })); const { p } = Astro.props;
 const abs = u => new URL(u, Astro.site).href; const prices = p.variants.length ? p.variants.map(v => v.price) : [p.price]; const av = `https://schema.org/${p.stock ? 'InStock' : 'OutOfStock'}`;
-const schema = [{ '@type': 'Product', name: p.h1, description: p.desc, image: p.gallery.map(abs), sku: p.sku || undefined, category: p.cat, offers: prices.length > 1 ? { '@type': 'AggregateOffer', priceCurrency: 'GBP', lowPrice: Math.min(...prices), highPrice: Math.max(...prices), offerCount: prices.length, availability: av } : { '@type': 'Offer', priceCurrency: 'GBP', price: p.price, availability: av, url: abs(`/product/${p.slug}/`) } }];
+const schema = [trail(Astro.site, ['Shop', '/our-shop/'], [p.h1, `/product/${p.slug}/`]), { '@type': 'Product', name: p.h1, description: p.desc, image: p.gallery.map(abs), sku: p.sku || undefined, category: p.cat, offers: prices.length > 1 ? { '@type': 'AggregateOffer', priceCurrency: 'GBP', lowPrice: Math.min(...prices), highPrice: Math.max(...prices), offerCount: prices.length, availability: av } : { '@type': 'Offer', priceCurrency: 'GBP', price: p.price, availability: av, url: abs(`/product/${p.slug}/`) } }];
 const fit = /heat|swim/.test(p.catSlug); const item = { id: p.slug, name: p.name, price: p.price, img: p.gallery[0] }; const more = [...shop.filter(x => x !== p && x.cat === p.cat), ...shop.filter(x => x.cat !== p.cat)].slice(0, 4);
 ---
 <Base title={p.title} desc={p.desc} img={pic(p.gallery[0])} schema={schema} solid>
-<section class="light" style="padding:130px 0 90px"><div class="wrap"><nav class="crumb" style="color:var(--slate)" aria-label="Breadcrumb"><a href="/our-shop/">Shop</a> / <a href={`/our-shop/?cat=${p.catSlug}`}>{p.cat}</a></nav>
+<section class="light" style="padding:130px 0 90px"><div class="wrap">
 <div class="buy"><div><div class="big"><img id="big" src={pic(p.gallery[0])} alt={p.name}></div>{p.gallery.length > 1 && <div class="th">{p.gallery.map((g, i) => <button type="button" aria-label={`Photo ${i + 1}`} aria-pressed={i ? 'false' : 'true'}><img src={pic(g)} alt="" loading="lazy"></button>)}</div>}</div>
 <div class="info"><h1>{p.name}</h1><p class="lede">{p.blurb}</p><p class="pr" id="price">{gbp(p.price)}</p>
 {p.variants.length > 0 && <label class="field">{fit && /heat/.test(p.catSlug) ? 'Model' : 'Cable length'}<select id="v">{p.variants.map(v => <option value={v.name} data-price={v.price}>{v.name.replace(' Inverter Heat Pump', '')}, {gbp(v.price)}</option>)}</select></label>}

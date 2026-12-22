@@ -1,11 +1,11 @@
 ---
-import { swapPhotos } from '../data/before-after.js'; import Base from '../layouts/Base.astro'; import Cta from '../components/Cta.astro'; import { tidy, pic, date, plain } from '../lib/content.js';
+import { swapPhotos } from '../data/before-after.js'; import { trail } from '../lib/trail.js'; import Base from '../layouts/Base.astro'; import Cta from '../components/Cta.astro'; import { tidy, pic, date, plain } from '../lib/content.js';
 const { p, base, section, more } = Astro.props; const url = new URL(`${base}${p.slug}/`, Astro.site).href; const html = swapPhotos(tidy(p.html));
 const mins = Math.max(1, Math.round(plain(html).split(' ').length / 220));
-const schema = [{ '@type': 'BlogPosting', headline: p.h1, description: p.desc, image: new URL(pic(p.img), Astro.site).href, datePublished: p.date || undefined, dateModified: p.mod || undefined, mainEntityOfPage: url, author: { '@id': new URL('/#business', Astro.site).href }, publisher: { '@id': new URL('/#business', Astro.site).href } }];
+const schema = [trail(Astro.site, [section, base], [p.h1, `${base}${p.slug}/`]), { '@type': 'BlogPosting', headline: p.h1, description: p.desc, image: new URL(pic(p.img), Astro.site).href, datePublished: p.date || undefined, dateModified: p.mod || undefined, mainEntityOfPage: url, author: { '@id': new URL('/#business', Astro.site).href }, publisher: { '@id': new URL('/#business', Astro.site).href } }];
 ---
 <Base title={p.title} desc={p.desc} img={pic(p.img)} schema={schema}>
-<article><header class="phero"><img src={pic(p.img)} alt="" fetchpriority="high"><div class="wrap" style="width:100%"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href={base}>{section}</a></nav><h1 style="font-size:clamp(38px,5vw,76px)">{p.h1}</h1><p class="lede">{p.date && `${date(p.date)}. `}{mins} minute read.</p></div></header>
+<article><header class="phero"><img src={pic(p.img)} alt="" fetchpriority="high"><div class="wrap" style="width:100%"><h1 style="font-size:clamp(38px,5vw,76px)">{p.h1}</h1><p class="lede">{p.date && `${date(p.date)}. `}{mins} minute read.</p></div></header>
 <section class="sec light" style="padding-block:clamp(56px,7vw,110px)"><div class="wrap"><div class="copy narrow" style="margin:auto" set:html={html} /></div></section></article>
 <section class="sec"><div class="wrap"><h2 style="margin-bottom:44px">Keep <em>reading.</em></h2><div class="grid">{more.map(m => <a class="card" href={`${base}${m.slug}/`}><div class="ph"><img src={pic(m.img)} alt="" loading="lazy"></div><h3>{m.h1}</h3></a>)}</div></div></section>
 <Cta /></Base>

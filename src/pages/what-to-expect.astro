@@ -1,12 +1,12 @@
 ---
 // What happens after someone books. The words and timings live in src/data/what-to-expect.json; the timings are placeholders until Hydrocare confirms them.
-import Base from '../layouts/Base.astro'; import Cta from '../components/Cta.astro'; import { steps } from '../data/what-to-expect.json';
+import Base from '../layouts/Base.astro'; import { steps } from '../data/what-to-expect.json';
 ---
 <Base title="What to Expect When You Book a Pool | Hydrocare" desc="From the first visit to your 3D design, the build and aftercare: what happens when you book a new pool with Hydrocare, in order, and roughly how long it takes.">
 <section class="phero"><img src="/img/2024-11-dsc-0203-copy.webp" alt="" fetchpriority="high"><div class="wrap" style="width:100%"><h1>What to expect when you book with us</h1><p class="lede">How a new pool goes, from the first phone call to the first swim. Timings are a guide, because every garden is different.</p><div class="btns"><a class="btn" href="/book-a-visit/">Book a visit</a></div></div></section>
 <section class="sec light"><div class="wrap"><ol>{steps.map(s => <li class={`rise${s.img ? ' pic' : ''}`}><p class="when">{s.when}</p><div><h2>{s.title}</h2><p>{s.text}</p><p class="get"><b>What you get</b> {s.get}</p></div>{s.img && <img src={s.img} alt={s.alt} loading="lazy">}</li>)}</ol>
 <p class="small">Need a repair, a service or a hot tub instead? Those are quicker. Tell us what you need when you book, and we’ll agree a visit.</p></div></section>
-<Cta a="Ready for" b="your first visit?" text="Tell us what you’d like and which days suit you. Quotes are free, and there’s no obligation." /></Base>
+</Base>
 <style>ol{list-style:none;margin:0;padding:0;position:relative}ol::before{content:"";position:absolute;left:9px;top:16px;bottom:60px;width:2px;background:rgba(15,34,40,.18)}
 li{display:grid;grid-template-columns:minmax(170px,.7fr) 1.5fr 1.3fr;gap:clamp(24px,4vw,72px);align-items:start;position:relative;padding:0 0 clamp(52px,5.5vw,84px) 52px}li::before{content:"";position:absolute;left:0;top:9px;width:20px;height:20px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 7px var(--stone)}
 .when{margin:0;font-size:clamp(21px,1.9vw,28px);font-weight:800;letter-spacing:-.02em;color:var(--deepwater);line-height:1.35}h2{font-size:clamp(28px,2.7vw,42px)}li p{font-size:18px;line-height:1.6;color:var(--slate);margin:14px 0 0;max-width:34em}li .when{margin:0;font-size:clamp(21px,1.9vw,28px);color:var(--deepwater);line-height:1.35}.get b{color:var(--night);margin-right:4px}li>img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px}.small{margin:0;padding-left:52px;font-size:18px;color:var(--slate);max-width:44em}

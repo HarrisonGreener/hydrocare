@@ -1,6 +1,6 @@
 ---
 import Slider from '../components/Slider.astro'; import { steps } from '../data/what-to-expect.json';
-import Base from '../layouts/Base.astro'; import Cta from '../components/Cta.astro'; import Reviews from '../components/Reviews.astro'; import Hero from '../components/DayNight.astro';
+import Base from '../layouts/Base.astro'; import Reviews from '../components/Reviews.astro'; import Hero from '../components/DayNight.astro';
 import projects from '../data/projects.json'; import posts from '../data/posts.json'; import { pic, date } from '../lib/content.js'; import { projectName } from '../lib/projects.js'; import Brands from '../components/Brands.astro';
 const pick = ['full-swimming-pool-refurbishment-rotherfield-east-sussex', 'the-harvey-project', 'swimming-pool-refurbishment-cooden-beach-east-sussex'].map(s => projects.find(p => p.slug === s));
 // The short version of /what-to-expect/: six of its eight steps
@@ -41,7 +41,6 @@ const items = [
   <Slider label="articles"><h2 slot="head">Pool <em>advice</em></h2><a slot="more" class="btn ghost" href="/news/">All articles</a>{posts.slice(0, 8).map(p => <a class="card" href={`/news/${p.slug}/`}><div class="ph"><img src={pic(p.img)} alt="" loading="lazy"></div><h3>{p.h1}</h3><p class="muted">{date(p.date)}</p></a>)}</Slider>
 </div></section>
 <Brands />
-<Cta />
 </Base>
 <style>.advice{padding-block:clamp(56px,5.5vw,88px)}.advice .card .ph{aspect-ratio:16/10}.advice .card h3{font-size:20px;margin:16px 0 4px}
 .need{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,90px);margin-top:56px;align-items:start}.list a{display:block;text-decoration:none;padding:20px 0;border-top:1px solid rgba(15,34,40,.16)}.list h3{font-size:clamp(30px,3.4vw,50px);font-weight:900;letter-spacing:-.04em;line-height:1.05;transition:color .6s var(--ease)}.list p{margin:6px 0 0;color:var(--slate)}.list a:hover h3,.list a.on h3{color:var(--deepwater)}

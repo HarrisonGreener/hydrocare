@@ -1,8 +1,8 @@
 ---
-import Base from '../layouts/Base.astro'; import Cta from '../components/Cta.astro'; import areas from '../data/areas.js';
+import Base from '../layouts/Base.astro'; import areas from '../data/areas.js';
 const old = [['Brighton and Hove', '/swimming-pool-builders-brighton-hove/']]; const build = [...areas.filter(a => a.kind === 'build').map(a => [a.town, `/${a.slug}/`]), ...old].sort((a, b) => a[0].localeCompare(b[0])); const serve = areas.filter(a => a.kind === 'service').map(a => [a.town, `/${a.slug}/`]).sort((a, b) => a[0].localeCompare(b[0]));
 const county = [['East Sussex', '/swimming-pool-installation-east-sussex/'], ['West Sussex', '/swimming-pool-installation-west-sussex/'], ['Surrey', '/swimming-pool-construction-surrey/'], ['Kent', '/swimming-pool-builders-kent/']];
 ---
 <Base title="Where We Work: Sussex, Surrey & Kent | Hydrocare Leisure" desc="Every town and county Hydrocare builds and services pools in, across East and West Sussex, Surrey and Kent." solid><section class="plainhero"><div class="wrap"><h1>Where <em>we work</em></h1><p class="lede" style="margin-top:28px">We’re based at Sheffield Park, between Uckfield, Lewes and Haywards Heath. Not on the list? Call us, it’s probably fine.</p></div></section>
-<section class="sec light"><div class="wrap gr">{[['New pools and renovation', build], ['Servicing and repairs', serve], ['By county', county]].map(([h, l]) => <div><h2>{h}</h2><ul>{l.map(([t, u]) => <li><a href={u}>{t}</a></li>)}</ul></div>)}</div></section><Cta /></Base>
+<section class="sec light"><div class="wrap gr">{[['New pools and renovation', build], ['Servicing and repairs', serve], ['By county', county]].map(([h, l]) => <div><h2>{h}</h2><ul>{l.map(([t, u]) => <li><a href={u}>{t}</a></li>)}</ul></div>)}</div></section></Base>
 <style>.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:56px}h2{font-size:28px!important;margin-bottom:18px}ul{list-style:none;padding:0;margin:0}li{border-top:1px solid rgba(15,34,40,.16)}li a{display:block;padding:14px 0;font-size:21px;font-weight:700;text-decoration:none}li a:hover{color:var(--deepwater)}</style>

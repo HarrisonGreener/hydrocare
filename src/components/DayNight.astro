@@ -25,6 +25,7 @@
 .hero.day .dark,.hero.day .lit{opacity:0}.hero.go .dusk{animation:dusk 11s ease-in-out}
 @keyframes dusk{50%{opacity:.55}}
 @media(min-width:1000px){.scene img,.dusk{object-position:50% 30%}}
+@media(max-width:760px) and (orientation:portrait){.hero{padding-bottom:12svh;background:#0a1a1f}.hero h1{font-size:clamp(34px,10.2vw,60px)}.scene img,.dusk{height:76%;-webkit-mask-image:linear-gradient(#000 66%,transparent);mask-image:linear-gradient(#000 66%,transparent)}}
 @media(max-width:760px){.hero .btn{flex:1;padding:0 12px;white-space:nowrap}.scene::after{background:linear-gradient(0deg,rgba(10,26,31,.95),rgba(10,26,31,.6) 48%,rgba(10,26,31,.05) 80%),linear-gradient(180deg,rgba(15,34,40,.6),rgba(15,34,40,0) 18%)}}
 @media(prefers-reduced-motion:reduce){.hero .scene .dark,.hero .scene .lit{transition:opacity 8s ease!important}}
 </style>

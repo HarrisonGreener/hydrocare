@@ -137,3 +137,6 @@ summary,.chip,small,legend,label b,label span,figcaption{text-wrap:balance}
 /* the faint logo fills the information part of the footer, above the game */
 .foot .tex{top:-84px;height:calc(100% + 200px);width:auto;max-width:none;transform:translateX(-50%)}.foot .cols4,.foot .small{position:relative}
 @media(max-width:860px){.foot .tex{top:-40px;height:auto;width:min(215vw,1100px)}}
+/* scrolling past the top or bottom stretches out the sunrise stripes */
+.over{--s:#f98743 0 16.6%,#f8b288 0 33.3%,#f8d8c0 0 50%,#90c8d8 0 66.6%,#60a8c0 0 83.3%,#288faf 0;position:fixed;left:0;right:0;pointer-events:none}.over[data-side=top]{top:0;background:linear-gradient(180deg,var(--s))}.over[data-side=end]{bottom:0;background:linear-gradient(0deg,var(--s))}.over[hidden]{display:none}
+@media(hover:hover) and (pointer:fine){html{overscroll-behavior-y:none}}

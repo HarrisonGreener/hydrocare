@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Hydrocare logo download</title><meta name="description" content="Download the Hydrocare logo as an SVG file.">
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:28px;padding:24px;box-sizing:border-box;background:#f4efe6;color:#0f2228;font:18px/1.5 system-ui,sans-serif;text-align:center}.art{padding:48px;border-radius:6px;background:#fff}.art.dark{background:#0f2228}img{display:block;width:min(340px,70vw);max-height:300px}h1{margin:0;font:inherit}a{color:#0f2228;font-weight:600}</style></head>
+<body><div class="art" id="art" hidden><img id="pic" alt="Hydrocare logo"></div><h1 id="msg">This logo file couldn’t be found.</h1>
+<script>
+const f=new URLSearchParams(location.search).get('f')||'';
+if(/^(logo|horizontal|mark)-(colour|white|ink)$/.test(f)){
+  const name='hydrocare-'+f+'.svg',url='../'+name,art=document.getElementById('art'),msg=document.getElementById('msg');
+  document.getElementById('pic').src=url;art.hidden=false;if(f.endsWith('white'))art.classList.add('dark');
+  const a=document.createElement('a');a.href=url;a.download=name;a.textContent='Download it again';
+  msg.textContent='Your logo is downloading. ';msg.append(a);
+  addEventListener('load',()=>a.click());
+}
+</script></body></html>
